@@ -92,7 +92,6 @@
     .scene-copy { padding: 17px 18px 19px; }
     .scene-copy h3 { margin: 0 0 5px; font: 500 20px Georgia, "Noto Serif Thai", serif; }
     .scene-copy p { min-height: 48px; margin: 0 0 13px; color: var(--muted); font-size: 13px; }
-    .text-link { color: var(--gold); font-size: 13px; text-decoration-thickness: 1px; text-underline-offset: 3px; }
     .ambient-player {
       display: inline-flex; align-items: center; gap: 10px; min-height: 44px;
       padding: 9px 14px; border: 1px solid var(--line); background: rgba(15, 23, 22, .82);
@@ -101,16 +100,6 @@
     .ambient-player:hover, .ambient-player[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
     .ambient-icon { font-size: 18px; }
     .audio-note { align-self: center; color: var(--muted); font-size: 12px; }
-    .real-map {
-      overflow: hidden; margin-bottom: 20px; border: 1px solid var(--line);
-      background: var(--panel);
-    }
-    .real-map-head { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 18px 20px; }
-    .real-map-head h3 { margin: 0 0 4px; font: 500 21px Georgia, "Noto Serif Thai", serif; }
-    .real-map-head p { margin: 0; color: var(--muted); font-size: 13px; }
-    .real-map-frame { display: block; width: 100%; height: min(68vh, 680px); min-height: 420px; border: 0; background: #172221; }
-    .real-map-actions { display: flex; flex-wrap: wrap; gap: 10px; padding: 14px 20px; border-top: 1px solid var(--line); }
-    .real-map-note { padding: 0 20px 14px; color: var(--muted); font-size: 12px; }
     .map-card {
       display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(240px, .85fr);
       overflow: hidden; border: 1px solid var(--line); background: var(--panel);
@@ -225,9 +214,6 @@
       .stat { padding: 13px 15px; }
       .gallery-grid { grid-template-columns: 1fr; }
       .scene-copy p { min-height: 0; }
-      .real-map-head { display: block; }
-      .real-map-head .button { margin-top: 12px; }
-      .real-map-frame { height: 62vh; min-height: 390px; }
       .map-card { grid-template-columns: 1fr; }
       .map-art { padding: 12px; }
       .map-notes { padding: 20px; }
@@ -274,8 +260,9 @@
           <button class="ambient-player" id="ambient-toggle" type="button" aria-pressed="false">
             <span class="ambient-icon" aria-hidden="true">♫</span><span id="ambient-label">เปิดดนตรีบรรยากาศ</span>
           </button>
-          <span class="audio-note" id="ambient-status" aria-live="polite">เสียงสังเคราะห์ เปิดเมื่อกดเท่านั้น</span>
+          <span class="audio-note" id="ambient-status" aria-live="polite">ดนตรีบรรเลงต้นฉบับ · กดเพื่อเล่น</span>
         </div>
+        <audio id="ambient-audio" src="./assets/tsushima-ambient.wav" preload="none" loop playsinline></audio>
         <div class="notice"><strong>สบายใจได้</strong><span>ถ้วยเนื้อเรื่องหลักไม่มีถ้วยพลาดถาวร หลังจบเรื่องยังกลับไปสำรวจและเก็บกิจกรรมที่เหลือได้</span></div>
       </div>
     </section>
@@ -289,11 +276,11 @@
     <section class="wrap" id="gallery">
       <div class="section-heading">
         <h2>ภาพบันทึกการเดินทาง</h2>
-        <p>ภาพประกอบวาดใหม่ให้เข้ากับบรรยากาศของแต่ละกิจกรรม ส่วนแผนที่และภาพตำแหน่งจริงเปิดดูได้จากแหล่งอ้างอิง</p>
+        <p>ภาพประกอบต้นฉบับสำหรับคู่มือนี้ ไม่มีภาพหรือเสียงจากเกมหรือเว็บไซต์ภายนอก</p>
       </div>
       <div class="gallery-grid">
         <article class="scene-card">
-          <svg class="scene-art" viewBox="0 0 480 270" role="img" aria-labelledby="spring-art-title" xmlns="http://www.w3.org/2000/svg">
+          <svg class="scene-art" viewBox="0 0 480 270" role="img" aria-labelledby="spring-art-title">
             <title id="spring-art-title">ภาพวาดบ่อน้ำพุร้อนกลางหุบเขา</title>
             <defs><linearGradient id="spring-sky" x2="0" y2="1"><stop stop-color="#d28a69"/><stop offset="1" stop-color="#e7c89a"/></linearGradient><linearGradient id="spring-water" x2="0" y2="1"><stop stop-color="#9fb4a3"/><stop offset="1" stop-color="#435d57"/></linearGradient></defs>
             <rect width="480" height="270" fill="url(#spring-sky)"/><circle cx="353" cy="72" r="37" fill="#f3d9a8" opacity=".8"/>
@@ -305,10 +292,10 @@
             <path d="M75 143v73m-16-48 16-22 15 22m-15-1-21 25m21-25 22 25M408 142v77m-14-49 14-22 14 22m-14-1-21 25m21-25 21 25" fill="none" stroke="#253a34" stroke-width="7" stroke-linecap="round"/>
             <path d="M203 176q-11-18 2-31m20 31q-11-18 2-31m20 31q-11-18 2-31" fill="none" stroke="#f4ead3" stroke-opacity=".65" stroke-width="3"/>
           </svg>
-          <div class="scene-copy"><h3>บ่อน้ำพุร้อน</h3><p>แช่น้ำพุเพื่อเพิ่มพลังชีวิตสูงสุด จุด Hiyoshi ต้องคุยกับชาวบ้านเพื่อเปิดทาง</p><a class="text-link" href="https://www.powerpyx.com/ghost-of-tsushima-all-hot-springs-locations/" target="_blank" rel="noopener noreferrer">ดูคู่มือพร้อมภาพตำแหน่ง ↗</a></div>
+          <div class="scene-copy"><h3>บ่อน้ำพุร้อน</h3><p>แช่น้ำพุเพื่อเพิ่มพลังชีวิตสูงสุด จุด Hiyoshi ต้องคุยกับชาวบ้านเพื่อเปิดทาง ดูรายการครบได้ในเช็กลิสต์นี้</p></div>
         </article>
         <article class="scene-card">
-          <svg class="scene-art" viewBox="0 0 480 270" role="img" aria-labelledby="fox-art-title" xmlns="http://www.w3.org/2000/svg">
+          <svg class="scene-art" viewBox="0 0 480 270" role="img" aria-labelledby="fox-art-title">
             <title id="fox-art-title">ภาพวาดสุนัขจิ้งจอกนำทางไปยังศาลอินาริ</title>
             <defs><linearGradient id="fox-sky" x2="0" y2="1"><stop stop-color="#8d7b72"/><stop offset="1" stop-color="#d2a077"/></linearGradient></defs>
             <rect width="480" height="270" fill="url(#fox-sky)"/><circle cx="108" cy="64" r="30" fill="#eacb99" opacity=".75"/>
@@ -321,10 +308,10 @@
             <path d="M194 221q36 8 59-10m-9 13q25-4 38-20" fill="none" stroke="#d9c58f" stroke-width="2" stroke-dasharray="4 7"/>
             <path d="M55 129v91m-18-60 18-22 19 22m-19 0-23 27m23-27 21 27M444 126v90m-17-58 17-22 18 22m-18 0-21 26m21-26 20 26" fill="none" stroke="#263b32" stroke-width="7" stroke-linecap="round"/>
           </svg>
-          <div class="scene-copy"><h3>ถ้ำจิ้งจอกและศาลอินาริ</h3><p>ตามจิ้งจอกไปจนถึงศาล รับช่องเครื่องรางและพรจากการสำรวจ</p><a class="text-link" href="https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/" target="_blank" rel="noopener noreferrer">ดูคู่มือพร้อมภาพตำแหน่ง ↗</a></div>
+          <div class="scene-copy"><h3>ถ้ำจิ้งจอกและศาลอินาริ</h3><p>ตามจิ้งจอกไปจนถึงศาล รับช่องเครื่องรางและพรจากการสำรวจ รายชื่ออยู่ในเช็กลิสต์ด้านล่าง</p></div>
         </article>
         <article class="scene-card">
-          <svg class="scene-art" viewBox="0 0 480 270" role="img" aria-labelledby="bamboo-art-title" xmlns="http://www.w3.org/2000/svg">
+          <svg class="scene-art" viewBox="0 0 480 270" role="img" aria-labelledby="bamboo-art-title">
             <title id="bamboo-art-title">ภาพวาดป่าไผ่และแท่นฝึกตัดไผ่</title>
             <defs><linearGradient id="bamboo-sky" x2="0" y2="1"><stop stop-color="#a3a47c"/><stop offset="1" stop-color="#31493c"/></linearGradient></defs>
             <rect width="480" height="270" fill="url(#bamboo-sky)"/>
@@ -339,32 +326,21 @@
             <path d="m180 198 107-67" stroke="#d7d1bf" stroke-width="5" stroke-linecap="round"/><path d="m281 135 16-10-10 17z" fill="#c64b3d"/>
             <path d="M247 110q31-25 59-4m-48-18q33-25 60-7" fill="none" stroke="#f1dbac" stroke-opacity=".7" stroke-width="2"/>
           </svg>
-          <div class="scene-copy"><h3>แท่นฝึกตัดไผ่</h3><p>ฝึกกดปุ่มตามลำดับเพื่อเพิ่ม Resolve สูงสุด จุด Hiyoshi ต้องคุยกับ NPC ก่อน</p><a class="text-link" href="https://www.powerpyx.com/ghost-of-tsushima-all-bamboo-strikes-locations/" target="_blank" rel="noopener noreferrer">ดูคู่มือพร้อมภาพตำแหน่ง ↗</a></div>
+          <div class="scene-copy"><h3>แท่นฝึกตัดไผ่</h3><p>ฝึกกดปุ่มตามลำดับเพื่อเพิ่ม Resolve สูงสุด จุด Hiyoshi ต้องคุยกับ NPC ก่อน รายชื่ออยู่ในเช็กลิสต์ด้านล่าง</p></div>
         </article>
       </div>
     </section>
 
     <section class="wrap" id="map">
       <div class="section-heading">
-        <h2>แผนที่และจุดสำรวจ</h2>
-        <p>ดูแผนที่จริงแบบโต้ตอบจาก MapGenie หรือเปิดภาพแผนที่ในเกมที่รวบรวมโดย PowerPyx</p>
-      </div>
-      <div class="real-map">
-        <div class="real-map-head">
-          <div><h3>แผนที่ Ghost of Tsushima แบบโต้ตอบ</h3><p>แผนที่จริงจาก MapGenie — เลือกหมวดจุดสะสมและซูมดูตำแหน่งบนเกาะ</p></div>
-          <a class="button secondary" href="https://mapgenie.io/ghost-of-tsushima/maps/tsushima" target="_blank" rel="noopener noreferrer">เปิดแผนที่เต็ม ↗</a>
-        </div>
-        <iframe class="real-map-frame" src="https://mapgenie.io/ghost-of-tsushima/maps/tsushima" title="แผนที่ Ghost of Tsushima แบบโต้ตอบจาก MapGenie" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        <div class="real-map-actions">
-          <a class="text-link" href="https://www.powerpyx.com/ghost-of-tsushima-full-world-map-revealed/" target="_blank" rel="noopener noreferrer">ดูภาพแผนที่ในเกมที่แสดงตำแหน่งสะสม ↗</a>
-        </div>
-        <p class="real-map-note">แผนที่และเนื้อหาในกรอบนี้ให้บริการโดย MapGenie; ภาพแผนที่ในเกมให้บริการโดย PowerPyx เปิดลิงก์ด้านบนได้หาก iPhone ไม่แสดงกรอบฝัง</p>
+        <h2>แผนภาพเกาะและจุดสำรวจ</h2>
+        <p>แผนภาพต้นฉบับของคู่มือนี้สรุปภูมิภาคและจำนวนของสะสม โดยไม่จำลองพิกัดเฉพาะในเกม</p>
       </div>
       <div class="map-card">
         <figure class="map-art" style="margin:0">
-          <svg viewBox="0 0 680 440" role="img" aria-labelledby="map-title map-desc" xmlns="http://www.w3.org/2000/svg">
-            <title id="map-title">แผนภาพสรุปภูมิภาคเกาะสึชิมะ</title>
-            <desc id="map-desc">ภาพวาดต้นฉบับแบ่งเกาะจากเหนือจรดใต้เป็น Kamiagata, Toyotama และ Izuhara เพื่อสรุปภูมิภาค ไม่ใช่พิกัดจริง</desc>
+          <svg viewBox="0 0 680 440" role="img" aria-labelledby="map-title map-desc">
+            <title id="map-title">แผนภาพต้นฉบับสรุปภูมิภาคและจำนวนของสะสม</title>
+            <desc id="map-desc">ภาพวาดต้นฉบับแสดงลำดับภูมิภาคจากเหนือจรดใต้ พร้อมจำนวนบ่อน้ำพุร้อน ถ้ำจิ้งจอก และแท่นฝึกตัดไผ่ในแต่ละภูมิภาค ไม่แสดงตำแหน่งในเกม</desc>
             <defs>
               <pattern id="map-grid" width="32" height="32" patternUnits="userSpaceOnUse">
                 <path d="M32 0H0V32" fill="none" stroke="#d6c69f" stroke-opacity=".055" stroke-width="1"/>
@@ -403,18 +379,20 @@
             <g fill="none" stroke="#d7b56d" stroke-width="1.5" opacity=".8">
               <path d="M359 87h20"/><path d="M356 199h23"/><path d="M344 310h35"/>
             </g>
-            <g data-map-layer="hot-springs" fill="#d7b56d" stroke="#1b2522" stroke-width="2">
-              <circle cx="323" cy="82" r="6"/><circle cx="295" cy="125" r="6"/><circle cx="348" cy="166" r="6"/>
-              <circle cx="276" cy="211" r="6"/><circle cx="329" cy="238" r="6"/><circle cx="294" cy="278" r="6"/>
-              <circle cx="329" cy="319" r="6"/><circle cx="310" cy="358" r="6"/>
+            <g data-map-layer="hot-springs" font-family="Tahoma, sans-serif" font-size="11" fill="#e1c47f">
+              <circle cx="390" cy="128" r="4"/><text x="400" y="132">♨ 3 บ่อน้ำพุ</text>
+              <circle cx="390" cy="240" r="4"/><text x="400" y="244">♨ 6 บ่อน้ำพุ</text>
+              <circle cx="390" cy="352" r="4"/><text x="400" y="356">♨ 9 บ่อน้ำพุ</text>
             </g>
-            <g data-map-layer="fox-dens" fill="#94a991" stroke="#1b2522" stroke-width="2">
-              <path d="M337 91l7 7-7 7-7-7z"/><path d="M286 160l7 7-7 7-7-7z"/><path d="M319 188l7 7-7 7-7-7z"/>
-              <path d="M283 226l7 7-7 7-7-7z"/><path d="M345 258l7 7-7 7-7-7z"/><path d="M306 296l7 7-7 7-7-7z"/>
-              <path d="M338 339l7 7-7 7-7-7z"/><path d="M300 372l7 7-7 7-7-7z"/>
+            <g data-map-layer="fox-dens" font-family="Tahoma, sans-serif" font-size="11" fill="#b5c5a5">
+              <path d="M493 124l4 4-4 4-4-4z"/><text x="503" y="132">狐 10 ศาล</text>
+              <path d="M493 236l4 4-4 4-4-4z"/><text x="503" y="244">狐 17 ศาล</text>
+              <path d="M493 348l4 4-4 4-4-4z"/><text x="503" y="356">狐 22 ศาล</text>
             </g>
-            <g data-map-layer="bamboo-strikes" fill="#c64b3d" stroke="#f2d5a2" stroke-width="1.5">
-              <path d="M356 122l7 13h-14z"/><path d="M310 217l7 13h-14z"/><path d="M336 288l7 13h-14z"/>
+            <g data-map-layer="bamboo-strikes" font-family="Tahoma, sans-serif" font-size="11" fill="#ef9986">
+              <path d="M583 123l5 9h-10z"/><text x="594" y="132">竹 3 จุด</text>
+              <path d="M583 235l5 9h-10z"/><text x="594" y="244">竹 6 จุด</text>
+              <path d="M583 347l5 9h-10z"/><text x="594" y="356">竹 7 จุด</text>
             </g>
             <g transform="translate(568 38)" fill="none" stroke="#d7b56d">
               <path d="M0 25L10 0l10 25-10-6z" fill="#d7b56d"/>
@@ -423,18 +401,18 @@
             </g>
             <text x="28" y="407" fill="#c6c1ae" font-family="Tahoma, sans-serif" font-size="10" letter-spacing="1.5">TSUSHIMA · FIELD SKETCH</text>
           </svg>
-          <figcaption class="map-caption">ภาพวาดสรุปภูมิภาค ไม่ใช่แผนที่จริงหรือพิกัดในเกม</figcaption>
+          <figcaption class="map-caption">ภาพวาดและการจัดวางข้อมูลสร้างขึ้นใหม่ ตัวเลขสรุปตามภูมิภาคเท่านั้น ไม่ใช่พิกัดหรือแผนที่จริงจากเกม</figcaption>
         </figure>
         <div class="map-notes">
-          <h3>ชั้นข้อมูลภาพสรุป</h3>
-          <p>ติ๊กเพื่อแสดงหรือซ่อนสัญลักษณ์ประกอบบนภาพวาดด้านล่าง สำหรับตำแหน่งจริงใช้ตัวกรองในแผนที่ MapGenie ด้านบน</p>
+          <h3>เลือกข้อมูลที่แสดง</h3>
+          <p>ติ๊กเพื่อแสดงหรือซ่อนจำนวนของแต่ละประเภทบนภาพ แผนภาพนี้ออกแบบขึ้นใหม่เพื่อช่วยจัดลำดับการสำรวจ ไม่ใช่แผนที่ตำแหน่งจริง</p>
           <div class="map-layers">
             <label class="map-layer"><input type="checkbox" data-layer-toggle="hot-springs" checked><span class="layer-dot"></span><span>บ่อน้ำพุร้อน · 18 จุด</span></label>
             <label class="map-layer"><input type="checkbox" data-layer-toggle="fox-dens" checked><span class="layer-dot fox"></span><span>ถ้ำจิ้งจอก · 49 จุด</span></label>
             <label class="map-layer"><input type="checkbox" data-layer-toggle="bamboo-strikes" checked><span class="layer-dot bamboo"></span><span>แท่นฝึกตัดไผ่ · 16 จุด</span></label>
           </div>
           <p class="map-instructions">รายการด้านล่างเปิดดูรายชื่อแยกตามภูมิภาคได้ ติ๊กแต่ละแห่งเพื่อบันทึกว่าเก็บแล้ว</p>
-          <p class="map-caption">เครื่องหมายบนภาพเป็นเพียงสัญลักษณ์แยกภูมิภาค ไม่ใช่ตำแหน่งจริง เปิด Guiding Wind ในเกมเพื่อหาพิกัด</p>
+          <p class="map-caption">สำหรับพิกัดในเกม ให้ใช้แผนที่และ Guiding Wind ภายในเกม รายการเช็กลิสต์ด้านล่างช่วยตรวจความครบถ้วน</p>
         </div>
       </div>
       <div class="collection-progress">
@@ -508,124 +486,40 @@
   </footer>
   <script>
     const ambientButton = document.querySelector('#ambient-toggle');
+    const ambientAudio = document.querySelector('#ambient-audio');
     const ambientLabel = document.querySelector('#ambient-label');
     const ambientStatus = document.querySelector('#ambient-status');
-    let ambientContext = null;
-    let ambientMaster = null;
-    let ambientNodes = [];
-    let ambientTimer = null;
+    ambientAudio.volume = 0.55;
 
-    function playAmbientNote(oscillator, gain, frequency) {
-      const now = ambientContext.currentTime;
-      oscillator.frequency.setTargetAtTime(frequency, now, 0.15);
-      gain.gain.cancelScheduledValues(now);
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.exponentialRampToValueAtTime(0.16, now + 0.22);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 1.65);
-    }
-
-    async function startAmbient() {
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) {
-        throw new Error('เบราว์เซอร์นี้ไม่รองรับ Web Audio');
-      }
-
-      ambientContext = new AudioContextClass();
-      await ambientContext.resume();
-      const now = ambientContext.currentTime;
-      ambientMaster = ambientContext.createGain();
-      ambientMaster.gain.setValueAtTime(0, now);
-      ambientMaster.gain.linearRampToValueAtTime(0.3, now + 1.5);
-      ambientMaster.connect(ambientContext.destination);
-
-      const drone = ambientContext.createOscillator();
-      const droneGain = ambientContext.createGain();
-      drone.type = 'triangle';
-      drone.frequency.value = 110;
-      droneGain.gain.value = 0.12;
-      drone.connect(droneGain).connect(ambientMaster);
-      drone.start();
-      ambientNodes.push(drone);
-
-      const melody = ambientContext.createOscillator();
-      const melodyGain = ambientContext.createGain();
-      melody.type = 'sine';
-      melody.connect(melodyGain).connect(ambientMaster);
-      melody.start();
-      ambientNodes.push(melody);
-
-      const windBuffer = ambientContext.createBuffer(1, ambientContext.sampleRate * 2, ambientContext.sampleRate);
-      const windData = windBuffer.getChannelData(0);
-      for (let index = 0; index < windData.length; index += 1) {
-        windData[index] = Math.random() * 2 - 1;
-      }
-      const wind = ambientContext.createBufferSource();
-      const windFilter = ambientContext.createBiquadFilter();
-      const windGain = ambientContext.createGain();
-      wind.buffer = windBuffer;
-      wind.loop = true;
-      windFilter.type = 'lowpass';
-      windFilter.frequency.value = 420;
-      windGain.gain.value = 0.055;
-      wind.connect(windFilter).connect(windGain).connect(ambientMaster);
-      wind.start();
-      ambientNodes.push(wind);
-
-      const notes = [293.66, 349.23, 440, 523.25, 440, 349.23, 329.63, 261.63];
-      let noteIndex = 0;
-      playAmbientNote(melody, melodyGain, notes[noteIndex]);
-      noteIndex = 1;
-      ambientTimer = window.setInterval(() => {
-        playAmbientNote(melody, melodyGain, notes[noteIndex]);
-        noteIndex = (noteIndex + 1) % notes.length;
-      }, 1900);
-
+    ambientAudio.addEventListener('playing', () => {
       ambientButton.setAttribute('aria-pressed', 'true');
       ambientLabel.textContent = 'ปิดดนตรีบรรยากาศ';
-      ambientStatus.textContent = 'กำลังเล่นเสียงดนตรีสังเคราะห์';
-    }
+      ambientStatus.textContent = 'กำลังเล่นดนตรีบรรเลงต้นฉบับ';
+    });
 
-    function stopAmbient() {
-      window.clearInterval(ambientTimer);
-      ambientTimer = null;
-      const context = ambientContext;
-      const master = ambientMaster;
-      ambientContext = null;
-      ambientMaster = null;
-      ambientNodes = [];
-
-      if (context && context.state !== 'closed') {
-        if (master) {
-          const now = context.currentTime;
-          master.gain.cancelScheduledValues(now);
-          master.gain.setTargetAtTime(0, now, 0.12);
-          window.setTimeout(() => {
-            if (context.state !== 'closed') {
-              context.close().catch(error => console.warn('ไม่สามารถปิดเสียงบรรยากาศได้', error));
-            }
-          }, 500);
-        } else {
-          context.close().catch(error => console.warn('ไม่สามารถปิดเสียงบรรยากาศได้', error));
-        }
-      }
-
+    ambientAudio.addEventListener('pause', () => {
       ambientButton.setAttribute('aria-pressed', 'false');
       ambientLabel.textContent = 'เปิดดนตรีบรรยากาศ';
-      ambientStatus.textContent = 'ปิดเสียงแล้ว';
-    }
+      ambientStatus.textContent = 'หยุดเล่นแล้ว';
+    });
+
+    ambientAudio.addEventListener('error', () => {
+      ambientStatus.textContent = 'โหลดไฟล์เสียงไม่สำเร็จ ลองรีเฟรชหน้าเว็บอีกครั้ง';
+    });
 
     ambientButton.addEventListener('click', async () => {
-      if (ambientContext) {
-        stopAmbient();
+      if (!ambientAudio.paused) {
+        ambientAudio.pause();
         return;
       }
+
       ambientButton.disabled = true;
+      ambientStatus.textContent = 'กำลังเริ่มเล่นเสียง…';
       try {
-        await startAmbient();
+        await ambientAudio.play();
       } catch (error) {
-        console.error('ไม่สามารถเริ่มเสียงบรรยากาศได้', error);
-        stopAmbient();
-        ambientStatus.textContent = `เปิดเสียงไม่สำเร็จ: ${error.message}`;
+        console.error('ไม่สามารถเล่นไฟล์เสียงได้', error);
+        ambientStatus.textContent = 'เล่นเสียงไม่ได้ในขณะนี้ ตรวจสอบระดับเสียงและลองแตะปุ่มอีกครั้ง';
       } finally {
         ambientButton.disabled = false;
       }
@@ -647,7 +541,6 @@
         title: 'บ่อน้ำพุร้อน',
         total: 18,
         description: 'แช่น้ำพุร้อนเพื่อเพิ่มพลังชีวิตสูงสุด จุดส่วนใหญ่จะปรากฏเป็นเครื่องหมายคำถามเมื่อปลดปล่อยพื้นที่แล้ว จุด Hiyoshi Springs (#7) ไม่ขึ้นบนแผนที่: คุยกับหญิงชราที่หมู่บ้านและตามเธอไปยังบ่อน้ำ',
-        source: 'https://www.powerpyx.com/ghost-of-tsushima-all-hot-springs-locations/',
         regions: [
           { name: 'Izuhara · อิซึฮาระ', places: 'Seaside Hot Spring|Quiet Basin Hot Spring|Rising Trees Hot Spring|Mountain View Hot Spring|Golden Leaf Hot Spring|Carved Mountain Hot Spring|Hiyoshi Springs Hot Spring|Castle Lookout Hot Spring|Firefly Hill Hot Spring' },
           { name: 'Toyotama · โทโยทามะ', places: 'Marsh Tide Hot Spring|Mossy Rest Hot Spring|Yoshinaka Hot Spring|Morning Glory Hot Spring|Bamboo Forest Hot Spring|Maple Shade Hot Spring' },
@@ -659,7 +552,6 @@
         title: 'ถ้ำจิ้งจอก / ศาลอินาริ',
         total: 49,
         description: 'ตามสุนัขจิ้งจอกจากถ้ำไปจนถึงศาลอินาริแล้วกดสำรวจ รางวัลช่วยปลดล็อกช่องเครื่องรางและเพิ่มพลังเครื่องราง Inari จุดแรกใน Azamo เข้าถึงได้หลังทำ Tales of Tsushima “Unfinished Business”',
-        source: 'https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/',
         regions: [
           { name: 'Izuhara · อิซึฮาระ', places: 'Azamo|Azamo|Azamo|Tsutsu|Tsutsu|Tsutsu|Ariake|Ariake|Ariake|Ariake|Ariake|Komatsu|Komatsu|Komatsu|Kashine|Kashine|Kashine|Komoda|Komoda|Komoda|Hiyoshi|Hiyoshi' },
           { name: 'Toyotama · โทโยทามะ', places: 'Akashima|Akashima|Akashima|Akashima|Umugi|Umugi|Yarikawa|Yarikawa|Otsuna|Otsuna|Kushi|Kushi|Kushi|Kushi|Kubara|Kubara|Kubara' },
@@ -671,7 +563,6 @@
         title: 'แท่นฝึกตัดไผ่',
         total: 16,
         description: 'กดปุ่มตามลำดับที่แสดงให้ทันเพื่อฟันไม้ไผ่ให้ครบ เพิ่ม Resolve สูงสุดซึ่งใช้รักษาตัวและออกท่าพิเศษได้ จุด Azamo (#1) ต้องปลดล็อกผ่านภารกิจ “Unfinished Business”; จุด Hiyoshi (#5) ต้องคุยกับ NPC ที่ Hiyoshi Springs และไม่ขึ้นเป็นเครื่องหมายคำถามบนแผนที่',
-        source: 'https://www.powerpyx.com/ghost-of-tsushima-all-bamboo-strikes-locations/',
         regions: [
           { name: 'Izuhara · อิซึฮาระ', places: 'Azamo Bamboo Strike|Tsutsu Bamboo Strike|Komatsu Bamboo Strike|Ariake Bamboo Strike|Hiyoshi Bamboo Strike|Kashine Bamboo Strike|Komoda Bamboo Strike' },
           { name: 'Toyotama · โทโยทามะ', places: 'Akashima Bamboo Strike|Umugi Bamboo Strike|Yarikawa Bamboo Strike|Kushi Bamboo Strike|Kubara Bamboo Strike|Otsuna Bamboo Strike' },
@@ -700,13 +591,7 @@
 
         const description = document.createElement('p');
         description.className = 'collection-description';
-        description.append(document.createTextNode(`${category.description} `));
-        const source = document.createElement('a');
-        source.href = category.source;
-        source.target = '_blank';
-        source.rel = 'noopener noreferrer';
-        source.textContent = 'แหล่งรายชื่อและคำแนะนำ';
-        description.append(source);
+        description.textContent = category.description;
         group.append(description);
 
         category.regions.forEach((region, regionIndex) => {
