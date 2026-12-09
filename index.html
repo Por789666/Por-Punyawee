@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a1b">
+  <meta name="description" content="ไกด์วางเส้นทางเก็บถ้วย Ghost of Tsushima ฉบับรวดเร็ว สำหรับเนื้อเรื่องหลักบน PS5">
+  <title>เส้นทางสู่ตำนาน — Ghost of Tsushima Trophy Guide</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #e9e3d6;
+      --muted: #a9aa9f;
+      --paper: #171f1e;
+      --panel: rgba(25, 34, 32, .88);
+      --line: rgba(228, 213, 183, .16);
+      --red: #c64b3d;
+      --gold: #d7b56d;
+      --green: #94a991;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 82% 9%, rgba(166, 83, 55, .19), transparent 34rem),
+        linear-gradient(180deg, #121a1a 0%, #171f1e 54%, #111817 100%);
+      color: var(--ink);
+      font: 16px/1.65 "Noto Sans Thai", "Leelawadee UI", Tahoma, sans-serif;
+    }
+    a { color: inherit; }
+    button, input { font: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      min-height: 76px; border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: .04em; }
+    .crest {
+      display: grid; place-items: center; width: 36px; height: 36px;
+      border: 1px solid var(--red); border-radius: 50%; color: var(--red);
+      font-family: Georgia, serif; font-size: 23px;
+    }
+    nav { display: flex; gap: 26px; color: var(--muted); font-size: 14px; }
+    nav a { text-decoration: none; }
+    nav a:hover { color: var(--gold); }
+    .hero {
+      position: relative; overflow: hidden; min-height: 410px; padding: 70px 0 58px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero::after {
+      content: "刀"; position: absolute; z-index: -1; right: 7%; top: -116px;
+      color: rgba(207, 72, 58, .08); font-family: serif; font-size: 470px;
+      line-height: 1; transform: rotate(12deg);
+    }
+    .eyebrow { color: var(--gold); font-size: 12px; font-weight: 700; letter-spacing: .2em; }
+    h1 { max-width: 720px; margin: 12px 0 14px; font: 500 clamp(42px, 7vw, 76px)/1.14 Georgia, "Noto Serif Thai", serif; letter-spacing: -.03em; }
+    h1 span { color: var(--red); }
+    .intro { max-width: 620px; color: #c5c6bb; font-size: 17px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+      padding: 9px 18px; border: 1px solid var(--red); background: var(--red);
+      color: #fff8eb; text-decoration: none; font-weight: 700; transition: .2s ease;
+    }
+    .button:hover { background: #a93c32; border-color: #a93c32; transform: translateY(-2px); }
+    .button.secondary { border-color: var(--line); background: transparent; color: var(--ink); }
+    .button.secondary:hover { border-color: var(--gold); color: var(--gold); }
+    .notice {
+      display: flex; gap: 12px; align-items: flex-start; margin: 24px 0 0;
+      max-width: 680px; padding: 12px 15px; border-left: 2px solid var(--gold);
+      background: rgba(215, 181, 109, .07); color: #d2c7af; font-size: 14px;
+    }
+    .notice strong { color: var(--gold); white-space: nowrap; }
+    section { padding: 56px 0; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 24px; }
+    h2 { margin: 0; font: 500 clamp(28px, 4vw, 40px)/1.25 Georgia, "Noto Serif Thai", serif; }
+    .section-heading p { max-width: 510px; margin: 0; color: var(--muted); font-size: 14px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: -1px; }
+    .stat, .card {
+      border: 1px solid var(--line); background: var(--panel);
+    }
+    .stat { display: flex; align-items: center; gap: 15px; padding: 18px; }
+    .stat-icon { color: var(--gold); font-size: 22px; }
+    .stat strong { display: block; font-size: 15px; }
+    .stat span:last-child { color: var(--muted); font-size: 13px; }
+    .layout { display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px; align-items: start; }
+    .card { padding: 24px; }
+    .card h3 { margin: 0 0 5px; font: 500 23px Georgia, "Noto Serif Thai", serif; }
+    .card-lead { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+    .steps { position: relative; margin: 0; padding: 0; list-style: none; }
+    .steps::before { content: ""; position: absolute; top: 10px; bottom: 18px; left: 13px; width: 1px; background: var(--line); }
+    .step { position: relative; display: grid; grid-template-columns: 28px 1fr; gap: 14px; padding: 0 0 22px; }
+    .step:last-child { padding-bottom: 0; }
+    .step-number {
+      z-index: 1; display: grid; place-items: center; width: 27px; height: 27px;
+      border: 1px solid var(--red); border-radius: 50%; background: #1a2321; color: #e98168;
+      font-size: 12px; font-weight: 700;
+    }
+    .step h4 { margin: 0; font-size: 16px; }
+    .step p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+    .tracker-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .progress-copy { color: var(--gold); font-size: 13px; white-space: nowrap; }
+    .progress-track { height: 5px; overflow: hidden; background: rgba(255,255,255,.1); }
+    .progress-fill { width: 0; height: 100%; background: linear-gradient(90deg, var(--red), var(--gold)); transition: width .25s ease; }
+    .checklist { display: grid; gap: 9px; margin: 17px 0 0; padding: 0; list-style: none; }
+    .checklist label {
+      display: flex; gap: 11px; align-items: flex-start; padding: 10px 11px;
+      border: 1px solid transparent; color: #d8d8cf; cursor: pointer; font-size: 14px;
+      transition: background .2s, border-color .2s;
+    }
+    .checklist label:hover { border-color: var(--line); background: rgba(255,255,255,.025); }
+    .checklist input { flex: 0 0 auto; width: 17px; height: 17px; margin: 3px 0 0; accent-color: var(--red); }
+    .checklist input:checked + span { color: var(--muted); text-decoration: line-through; }
+    .reset {
+      margin-top: 14px; padding: 0; border: 0; background: transparent;
+      color: var(--muted); cursor: pointer; font-size: 13px; text-decoration: underline;
+    }
+    .reset:hover { color: var(--ink); }
+    .tip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .tip { min-height: 170px; padding: 19px; border-top: 2px solid var(--green); background: rgba(255,255,255,.025); }
+    .tip:nth-child(2) { border-color: var(--gold); }
+    .tip:nth-child(3) { border-color: var(--red); }
+    .tip b { display: block; margin-bottom: 8px; font-size: 16px; }
+    .tip p { margin: 0; color: var(--muted); font-size: 14px; }
+    footer { border-top: 1px solid var(--line); padding: 24px 0 34px; color: var(--muted); font-size: 13px; }
+    footer p { margin: 4px 0; }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 28px, 600px); }
+      nav { gap: 13px; font-size: 12px; }
+      .hero { min-height: auto; padding: 52px 0 42px; }
+      .hero::after { right: -40px; top: -50px; font-size: 320px; }
+      .intro { font-size: 15px; }
+      .section-heading { display: block; }
+      .section-heading p { margin-top: 10px; }
+      .stats { grid-template-columns: 1fr; }
+      .stat { padding: 13px 15px; }
+      .layout { grid-template-columns: 1fr; }
+      .tip-grid { grid-template-columns: 1fr; }
+      .tip { min-height: 0; }
+    }
+    @media (max-width: 430px) {
+      .brand { gap: 7px; font-size: 13px; }
+      .crest { width: 31px; height: 31px; }
+      nav { gap: 9px; }
+      nav a { font-size: 11px; }
+      .notice { display: block; }
+      .notice strong { display: block; margin-bottom: 3px; }
+      .card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#" aria-label="กลับไปด้านบน">
+      <span class="crest" aria-hidden="true">風</span>
+      <span>TSUSHIMA FIELD GUIDE</span>
+    </a>
+    <nav aria-label="เมนูหลัก">
+      <a href="#route">เส้นทาง</a>
+      <a href="#checklist">เช็กลิสต์</a>
+      <a href="#tips">เคล็ดลับ</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">GHOST OF TSUSHIMA · PS5 · BASE GAME</div>
+        <h1>เส้นทางสู่<br><span>ตำนาน</span></h1>
+        <p class="intro">คู่มือเก็บถ้วยเนื้อเรื่องหลักให้ครบแบบไม่วนซ้ำ วางลำดับจากเนื้อเรื่องไปจนถึงเก็บตก พร้อมเช็กลิสต์บันทึกความคืบหน้าไว้ในเบราว์เซอร์</p>
+        <div class="hero-actions">
+          <a class="button" href="#route">เริ่มวางเส้นทาง <span aria-hidden="true">　→</span></a>
+          <a class="button secondary" href="#checklist">ไปที่เช็กลิสต์</a>
+        </div>
+        <div class="notice"><strong>สบายใจได้</strong><span>ถ้วยเนื้อเรื่องหลักไม่มีถ้วยพลาดถาวร หลังจบเรื่องยังกลับไปสำรวจและเก็บกิจกรรมที่เหลือได้</span></div>
+      </div>
+    </section>
+
+    <div class="wrap stats" aria-label="ขอบเขตของคู่มือ">
+      <div class="stat"><span class="stat-icon" aria-hidden="true">◈</span><div><strong>เนื้อเรื่องหลัก</strong><span>รวมกิจกรรมฝั่งผู้เล่นคนเดียว</span></div></div>
+      <div class="stat"><span class="stat-icon" aria-hidden="true">⚔</span><div><strong>ไม่รวม Iki Island</strong><span>ไม่นับถ้วยส่วนเสริม Director’s Cut</span></div></div>
+      <div class="stat"><span class="stat-icon" aria-hidden="true">◎</span><div><strong>ไม่รวม Legends</strong><span>ไม่ต้องเล่นโหมดออนไลน์เพื่อทำตามแผนนี้</span></div></div>
+    </div>
+
+    <section class="wrap" id="route">
+      <div class="section-heading">
+        <h2>เดินทางอย่างมีแผน</h2>
+        <p>เก็บสิ่งที่อยู่ใกล้มือระหว่างดำเนินเรื่อง แล้วค่อยใช้ช่วงท้ายไล่รายการที่เหลือ เพื่อลดการเดินทางย้อนกลับ</p>
+      </div>
+      <div class="layout">
+        <article class="card">
+          <h3>ลำดับเก็บถ้วยแบบเร็ว</h3>
+          <p class="card-lead">เส้นทางปลอดภัย ไม่ต้องเร่งจนพลาดกิจกรรม</p>
+          <ol class="steps">
+            <li class="step"><span class="step-number">1</span><div><h4>เล่นเนื้อเรื่องตามภูมิภาค</h4><p>ทำภารกิจหลักต่อไปตามปกติ เมื่อพื้นที่ใหม่เปิด อย่าเพิ่งข้ามกิจกรรมที่อยู่บนทางผ่าน</p></div></li>
+            <li class="step"><span class="step-number">2</span><div><h4>ทำ Tales และ Mythic Tales</h4><p>รับภารกิจชาวบ้านและเรื่องเล่าตำนานที่พบระหว่างทาง สิ่งเหล่านี้ปลดล็อกทักษะและอุปกรณ์ที่ช่วยให้ช่วงท้ายสะดวกขึ้น</p></div></li>
+            <li class="step"><span class="step-number">3</span><div><h4>ปลดปล่อยพื้นที่ที่ถูกยึด</h4><p>เคลียร์ค่ายและพื้นที่ยึดครองตามแผนที่ การปลดปล่อยภูมิภาคช่วยเปิดแผนที่และทำให้เก็บกิจกรรมตกค้างง่ายขึ้น</p></div></li>
+            <li class="step"><span class="step-number">4</span><div><h4>เก็บกิจกรรมสำรวจ</h4><p>ไล่ตามจุดที่ยังไม่ทำ เช่น บ่อน้ำพุร้อน ศาลเจ้า ไผ่ฝึก และกิจกรรมสำรวจอื่น ๆ ใช้ Guiding Wind ช่วยนำทาง</p></div></li>
+            <li class="step"><span class="step-number">5</span><div><h4>เก็บถ้วยจากการต่อสู้และแต่งตัว</h4><p>ทำเงื่อนไขการต่อสู้ที่ยังขาด อัปเกรดอุปกรณ์ และเปลี่ยนชุดให้ตรงกับถ้วยที่ต้องการ จากนั้นตรวจรายการบน PS5</p></div></li>
+            <li class="step"><span class="step-number">6</span><div><h4>ตรวจถ้วยค้างหลังจบเรื่อง</h4><p>กลับเข้าแผนที่ เก็บสิ่งที่เหลือให้ครบก่อนเริ่มเกมใหม่ หากยังขาดเงื่อนไขเฉพาะ ให้เปิดคำอธิบายถ้วยในเมนู PS5</p></div></li>
+          </ol>
+        </article>
+
+        <aside class="card" id="checklist">
+          <div class="tracker-head">
+            <div><h3>เช็กลิสต์การเดินทาง</h3><p class="card-lead" style="margin:4px 0 0">ความคืบหน้าจะจำไว้ในเบราว์เซอร์นี้</p></div>
+            <span class="progress-copy" id="progress-copy" aria-live="polite">0 / 8</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="ความคืบหน้าเช็กลิสต์" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><div class="progress-fill"></div></div>
+          <ul class="checklist">
+            <li><label><input type="checkbox" data-id="story"><span>ทำภารกิจเนื้อเรื่องหลักครบ</span></label></li>
+            <li><label><input type="checkbox" data-id="tales"><span>ทำ Tales of Tsushima ที่จำเป็นครบ</span></label></li>
+            <li><label><input type="checkbox" data-id="mythic"><span>ทำ Mythic Tales ครบ</span></label></li>
+            <li><label><input type="checkbox" data-id="liberation"><span>ปลดปล่อยพื้นที่ยึดครองครบ</span></label></li>
+            <li><label><input type="checkbox" data-id="exploration"><span>เก็บกิจกรรมสำรวจที่ยังเหลือ</span></label></li>
+            <li><label><input type="checkbox" data-id="gear"><span>อัปเกรดอุปกรณ์และเก็บของสะสมที่เกี่ยวข้อง</span></label></li>
+            <li><label><input type="checkbox" data-id="combat"><span>ทำเงื่อนไขถ้วยการต่อสู้ที่ยังขาด</span></label></li>
+            <li><label><input type="checkbox" data-id="review"><span>ตรวจถ้วยที่ยังไม่ปลดล็อกบน PS5</span></label></li>
+          </ul>
+          <button class="reset" type="button">ล้างความคืบหน้า</button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="wrap" id="tips">
+      <div class="section-heading">
+        <h2>เคล็ดลับของนักเดินทาง</h2>
+        <p>รายละเอียดถ้วยบางรายการต้องทำตามเงื่อนไขเฉพาะ ตรวจคำอธิบายในเมนูถ้วยเพื่อยืนยันก่อนเก็บตก</p>
+      </div>
+      <div class="tip-grid">
+        <article class="tip"><b>อย่าฝืนเก็บทุกอย่างทันที</b><p>เล่นเนื้อเรื่องและเควสต์ที่อยู่ใกล้ก่อน กิจกรรมสำรวจส่วนใหญ่สามารถกลับมาเก็บทีหลังได้</p></article>
+        <article class="tip"><b>ใช้ลมเป็นเข็มทิศ</b><p>เลือกเป้าหมายบนแผนที่และใช้ Guiding Wind ช่วยนำไปยังจุดสำรวจ ลดเวลาวิ่งหาเอง</p></article>
+        <article class="tip"><b>ถ้วยไม่ขึ้น? เช็กเงื่อนไข</b><p>เปิดรายละเอียดถ้วยบน PS5 แล้วเทียบกับสิ่งที่ทำ บางถ้วยต้องใช้ท่าหรือสถานการณ์เฉพาะ ไม่ใช่แค่กำจัดศัตรูทั่วไป</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>แฟนไกด์สำหรับวางแผนเล่น Ghost of Tsushima — เนื้อเรื่องหลักเท่านั้น</p>
+      <p>Ghost of Tsushima และชื่อที่เกี่ยวข้องเป็นเครื่องหมายการค้าของเจ้าของสิทธิ์ ไซต์นี้ไม่ใช่เว็บไซต์ทางการ</p>
+    </div>
+  </footer>
+  <script>
+    const boxes = [...document.querySelectorAll('.checklist input')];
+    const storageKey = 'tsushima-trophy-checklist-v1';
+    const progressCopy = document.querySelector('#progress-copy');
+    const track = document.querySelector('.progress-track');
+    const fill = document.querySelector('.progress-fill');
+
+    function updateProgress() {
+      const done = boxes.filter(box => box.checked).length;
+      progressCopy.textContent = `${done} / ${boxes.length}`;
+      fill.style.width = `${(done / boxes.length) * 100}%`;
+      track.setAttribute('aria-valuenow', String(done));
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(boxes.filter(box => box.checked).map(box => box.dataset.id)));
+      } catch (error) {
+        console.warn('ไม่สามารถบันทึกความคืบหน้าได้', error);
+      }
+    }
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+      boxes.forEach(box => { box.checked = saved.includes(box.dataset.id); });
+    } catch (error) {
+      console.warn('ไม่สามารถโหลดความคืบหน้าที่บันทึกไว้ได้', error);
+    }
+    boxes.forEach(box => box.addEventListener('change', updateProgress));
+    document.querySelector('.reset').addEventListener('click', () => {
+      boxes.forEach(box => { box.checked = false; });
+      updateProgress();
+    });
+    updateProgress();
+  </script>
+</body>
+</html>
