@@ -188,12 +188,14 @@
     .region-group > summary { padding: 11px 5px; font-weight: 700; }
     .location-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; padding: 0 0 12px; }
     .location-check {
-      display: flex; align-items: flex-start; gap: 9px; min-width: 0; padding: 9px;
+      display: flex; align-items: center; gap: 9px; min-width: 0; padding: 9px;
       border: 1px solid transparent; color: #d8d8cf; cursor: pointer; font-size: 13px;
     }
     .location-check:hover { border-color: var(--line); background: rgba(255,255,255,.025); }
-    .location-check input { margin: 2px 0 0; }
-    .location-check input:checked + span { color: var(--muted); text-decoration: line-through; }
+    .location-check input { margin: 0; }
+    .location-art { flex: 0 0 72px; width: 72px; height: 56px; overflow: hidden; border: 1px solid var(--line); border-radius: 3px; }
+    .location-art svg { display: block; width: 100%; height: 100%; }
+    .location-check input:checked ~ span { color: var(--muted); text-decoration: line-through; }
     .location-check small { display: block; color: var(--muted); font-size: 11px; text-decoration: none; }
     .collection-actions { display: flex; justify-content: flex-end; margin-top: 12px; }
     .collection-actions button {
@@ -723,6 +725,70 @@
       }
     ];
 
+    function createLocationArtwork(categoryId, regionIndex, placeIndex, label) {
+      const svgNs = 'http://www.w3.org/2000/svg';
+      const palettes = [
+        ['#c68768', '#536d5a', '#263e39'],
+        ['#d1a26d', '#64745a', '#31463e'],
+        ['#8c9a9b', '#60796f', '#293d3d']
+      ];
+      const palette = palettes[regionIndex];
+      const svg = document.createElementNS(svgNs, 'svg');
+      svg.setAttribute('viewBox', '0 0 120 76');
+      svg.setAttribute('role', 'img');
+      svg.setAttribute('aria-label', `ภาพวาดต้นฉบับประกอบ ${label}`);
+      const defs = document.createElementNS(svgNs, 'defs');
+      const gradient = document.createElementNS(svgNs, 'linearGradient');
+      const gradientId = `art-${categoryId}-${regionIndex}-${placeIndex}`;
+      gradient.id = gradientId;
+      gradient.setAttribute('x2', '0');
+      gradient.setAttribute('y2', '1');
+      [[palette[0], '0'], [palette[1], '1']].forEach(([color, offset]) => {
+        const stop = document.createElementNS(svgNs, 'stop');
+        stop.setAttribute('offset', offset);
+        stop.setAttribute('stop-color', color);
+        gradient.append(stop);
+      });
+      defs.append(gradient);
+      svg.append(defs);
+
+      const shape = (tag, attributes) => {
+        const element = document.createElementNS(svgNs, tag);
+        Object.entries(attributes).forEach(([key, value]) => element.setAttribute(key, value));
+        svg.append(element);
+      };
+      shape('rect', { width: 120, height: 76, fill: `url(#${gradientId})` });
+      const shift = (placeIndex * 7 + regionIndex * 11) % 17;
+      shape('circle', { cx: 93 - shift, cy: 17 + (placeIndex % 4), r: 8, fill: '#f1d59d', opacity: '.8' });
+      shape('path', {
+        d: `M0 ${39 + shift % 8} 27 ${16 + shift % 7} 49 37 75 ${12 + shift % 9} 120 39V76H0Z`,
+        fill: palette[2], opacity: '.8'
+      });
+
+      if (categoryId === 'hot-springs') {
+        shape('ellipse', { cx: 61, cy: 58, rx: 30, ry: 10, fill: '#76958b', stroke: '#e5d1a9', 'stroke-width': '2' });
+        shape('path', { d: 'M46 51q-5-8 1-13m13 13q-5-8 1-13m13 13q-5-8 1-13', fill: 'none', stroke: '#f5ead1', 'stroke-width': '2', 'stroke-linecap': 'round', opacity: '.8' });
+        shape('path', { d: 'M0 65q24-9 44 0t38 0q20-8 38 0v11H0Z', fill: '#203a36' });
+      } else if (categoryId === 'fox-dens') {
+        shape('path', { d: 'M72 28h35v4H72zm4 4h4v20h-4zm23 0h4v20h-4zm-11-8 7-7 7 7', fill: '#b9523f' });
+        shape('path', { d: 'M18 57q3-13 15-13 8 0 12 7l9 2-2 5-11-2-4 9H24l-5-5-7 1 4-5zM22 46l-2-8 8 5m10 0 5-7 1 10', fill: '#d89c5c', stroke: '#352f2a', 'stroke-width': '1.5', 'stroke-linejoin': 'round' });
+        shape('path', { d: 'M49 57q10 3 16-5', fill: 'none', stroke: '#e7d4a9', 'stroke-width': '1.5', 'stroke-dasharray': '2 3' });
+      } else {
+        [16, 36, 82, 105].forEach((x, stemIndex) => {
+          const sway = (placeIndex + stemIndex * 3) % 8 - 4;
+          shape('path', { d: `M${x} 76 ${x + sway} 0`, fill: 'none', stroke: stemIndex % 2 ? '#aebb83' : '#81976c', 'stroke-width': '5' });
+          [21, 43, 62].forEach(y => shape('path', {
+            d: `M${x + sway * (1 - y / 76) - 3} ${y}h7`,
+            fill: 'none', stroke: '#425a43', 'stroke-width': '1.5'
+          }));
+        });
+        shape('path', { d: 'M41 56h39m-34 0v8m29-8v8m-34 0h39', fill: 'none', stroke: '#d0b782', 'stroke-width': '2.5' });
+        shape('path', { d: 'm48 52 24-16', fill: 'none', stroke: '#e3ddcf', 'stroke-width': '2', 'stroke-linecap': 'round' });
+      }
+
+      return svg;
+    }
+
     function renderCollections() {
       collectibleData.forEach(category => {
         const group = document.createElement('details');
@@ -781,7 +847,10 @@
             const detail = document.createElement('small');
             detail.textContent = category.id === 'fox-dens' ? place : `${region.name} · จุดที่ ${locationNumber}`;
             name.append(detail);
-            label.append(checkbox, name);
+            const artwork = document.createElement('span');
+            artwork.className = 'location-art';
+            artwork.append(createLocationArtwork(category.id, regionIndex, placeIndex, placeName));
+            label.append(checkbox, artwork, name);
             list.append(label);
           });
           regionGroup.append(list);
