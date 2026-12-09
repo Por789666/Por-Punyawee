@@ -106,6 +106,46 @@
     }
     .map-art { min-width: 0; padding: 18px; background: #192321; }
     .map-art svg { display: block; width: 100%; height: auto; }
+    .phase-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .phase-tab {
+      display: grid; gap: 3px; justify-items: start; padding: 12px 14px;
+      border: 1px solid var(--line); background: rgba(255,255,255,.025);
+      color: var(--muted); cursor: pointer; text-align: left;
+    }
+    .phase-tab strong { color: var(--ink); font-size: 14px; }
+    .phase-tab span { font-size: 11px; }
+    .phase-tab[aria-selected="true"] { border-color: var(--gold); background: rgba(215,181,109,.1); color: var(--gold); }
+    .phase-heading { display: flex; justify-content: space-between; align-items: start; gap: 14px; margin-bottom: 12px; }
+    .phase-heading h3 { margin: 0; font: 500 23px Georgia, "Noto Serif Thai", serif; }
+    .phase-heading p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    .phase-count { color: var(--gold); font-size: 12px; white-space: nowrap; }
+    .phase-map-frame { position: relative; }
+    .phase-map-frame svg { display: block; width: 100%; height: auto; border: 1px solid rgba(228,213,183,.12); }
+    .map-ocean { fill: #142a2e; }
+    .map-land { fill: url(#terrain); stroke: #d3c096; stroke-width: 2; }
+    .map-contour { fill: none; stroke: #d7c698; stroke-width: 1; opacity: .22; }
+    .map-river { fill: none; stroke: #78a7a4; stroke-width: 6; opacity: .6; }
+    .map-road { fill: none; stroke: #dfc997; stroke-width: 2; stroke-dasharray: 3 6; opacity: .65; }
+    .map-label { fill: #f0e5c7; font: 11px Tahoma, sans-serif; letter-spacing: .04em; paint-order: stroke; stroke: #273331; stroke-width: 3px; stroke-linejoin: round; }
+    .map-label.minor { fill: #d3c9b2; font-size: 9px; }
+    .map-label.area { fill: #e9d39f; font-size: 10px; font-weight: bold; letter-spacing: .12em; }
+    .map-coast-mark { fill: #e6d5aa; opacity: .55; }
+    .map-pin { cursor: pointer; transition: opacity .18s ease, transform .18s ease; }
+    .map-pin:hover, .map-pin:focus { filter: drop-shadow(0 0 5px #fff0ba); outline: none; }
+    .map-pin circle { fill: #c64b3d; stroke: #f2dfb6; stroke-width: 1.5; }
+    .map-pin[data-kind="hot-springs"] circle { fill: #d7b56d; }
+    .map-pin[data-kind="fox-dens"] circle { fill: #8ba98b; }
+    .map-pin[data-kind="bamboo-strikes"] circle { fill: #c64b3d; }
+    .map-pin text { fill: #fff8eb; font: bold 8px Tahoma, sans-serif; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+    .map-pin[data-done="true"] { opacity: .38; }
+    .map-pin[data-done="true"] circle { fill: #78847b; }
+    .map-pin.hidden { display: none; }
+    .phase-legend { display: flex; flex-wrap: wrap; gap: 9px 16px; margin-top: 12px; color: var(--muted); font-size: 12px; }
+    .phase-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .phase-legend i { width: 9px; height: 9px; border-radius: 50%; background: var(--gold); }
+    .phase-legend .fox-key { background: var(--green); }
+    .phase-legend .bamboo-key { background: var(--red); }
+    .map-card.legacy-map { display: none; }
     .map-notes { align-self: center; padding: 26px; }
     .map-notes h3 { margin: 0 0 7px; font: 500 23px Georgia, "Noto Serif Thai", serif; }
     .map-notes > p { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
@@ -215,6 +255,11 @@
       .gallery-grid { grid-template-columns: 1fr; }
       .scene-copy p { min-height: 0; }
       .map-card { grid-template-columns: 1fr; }
+      .phase-tabs { grid-template-columns: 1fr; }
+      .phase-tab { grid-template-columns: auto 1fr; align-items: center; gap: 8px; }
+      .phase-tab span { grid-column: 2; }
+      .phase-heading { display: block; }
+      .phase-count { display: block; margin-top: 5px; }
       .map-art { padding: 12px; }
       .map-notes { padding: 20px; }
       .location-list { grid-template-columns: 1fr; }
@@ -333,10 +378,117 @@
 
     <section class="wrap" id="map">
       <div class="section-heading">
-        <h2>แผนภาพเกาะและจุดสำรวจ</h2>
-        <p>แผนภาพต้นฉบับของคู่มือนี้สรุปภูมิภาคและจำนวนของสะสม โดยไม่จำลองพิกัดเฉพาะในเกม</p>
+        <h2>แผนที่สำรวจแบ่ง 3 เฟส</h2>
+        <p>เลือกภูมิภาคตามลำดับเนื้อเรื่อง ดูจุดเก็บของที่ระบุชื่อไว้ แล้วแตะหมุดบนแผนที่เพื่อทำเครื่องหมายว่าเก็บแล้ว</p>
       </div>
-      <div class="map-card">
+      <div class="phase-tabs" role="tablist" aria-label="เลือกภูมิภาคตามเฟสของเนื้อเรื่อง">
+        <button class="phase-tab" type="button" role="tab" id="phase-tab-izuhara" aria-controls="phase-panel" aria-selected="true" data-phase="izuhara">
+          <strong>เฟส 1 · ตอนล่าง</strong><span>Izuhara · Act I</span>
+        </button>
+        <button class="phase-tab" type="button" role="tab" id="phase-tab-toyotama" aria-controls="phase-panel" aria-selected="false" data-phase="toyotama">
+          <strong>เฟส 2 · ตอนกลาง</strong><span>Toyotama · Act II</span>
+        </button>
+        <button class="phase-tab" type="button" role="tab" id="phase-tab-kamiagata" aria-controls="phase-panel" aria-selected="false" data-phase="kamiagata">
+          <strong>เฟส 3 · ตอนเหนือ</strong><span>Kamiagata · Act III</span>
+        </button>
+      </div>
+      <div class="map-card phase-map-card" id="phase-panel" role="tabpanel" aria-labelledby="phase-tab-izuhara">
+        <figure class="map-art" style="margin:0">
+          <div class="phase-heading">
+            <div><h3 id="phase-title">Izuhara · อิซึฮาระ</h3><p id="phase-description">ชายฝั่งตอนล่าง · Act I</p></div>
+            <span class="phase-count" id="phase-count" aria-live="polite">0 / 38 จุด</span>
+          </div>
+          <div class="phase-map-frame">
+            <svg id="phase-map" viewBox="0 0 720 500" role="img" aria-labelledby="phase-map-title phase-map-desc">
+              <title id="phase-map-title">แผนที่สำรวจ Izuhara เฟส 1</title>
+              <desc id="phase-map-desc">แผนที่ภูมิประเทศวาดใหม่ แสดงพื้นที่อ้างอิงของจุดสะสมในภูมิภาค Izuhara พร้อมหมุดคลิกได้</desc>
+              <defs>
+                <linearGradient id="terrain" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#596d59"/><stop offset=".48" stop-color="#728068"/><stop offset="1" stop-color="#9a8969"/>
+                </linearGradient>
+                <pattern id="paper-grain" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M2 5h4m9 12h5M19 3l2 1M5 22l2-1" stroke="#eee0bf" stroke-opacity=".08" stroke-width="1"/>
+                </pattern>
+                <filter id="land-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur in="SourceAlpha" stdDeviation="5"/><feOffset dy="4"/>
+                  <feComponentTransfer><feFuncA type="linear" slope=".35"/></feComponentTransfer>
+                  <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+              <rect class="map-ocean" width="720" height="500"/>
+              <rect width="720" height="500" fill="url(#paper-grain)"/>
+              <g id="phase-land-izuhara">
+                <path class="map-land" filter="url(#land-shadow)" d="M88 62 180 34 251 54 305 31 392 58 469 36 544 72 604 127 622 192 595 244 625 303 584 361 602 415 545 465 456 454 389 479 316 449 248 469 167 426 137 365 102 323 74 251 90 181 62 122Z"/>
+                <path class="map-contour" d="M116 132q65-79 129-20t128 2q90-43 145 22t-16 100q-53 28-68 89t-91 46q-75-9-124 30t-90-35q-31-65 11-126t-24-108zM170 151q50-52 96-12t102 5q66-25 104 22t-23 76q-49 14-50 67t-70 31q-53-11-89 24t-57-33q-17-48 18-88t-31-92zM237 167q40-32 73-3t78 4q43-12 69 21t-28 47q-39 6-37 43t-54 21q-37-8-62 14t-30-29q-3-31 25-53t-34-65z"/>
+                <path class="map-river" d="M152 55q20 63 72 93t21 71q-29 40-7 77t-34 83q-24 34 3 81"/>
+                <path class="map-road" d="M93 355q84-37 146-5t135-18q82-39 191-5M155 84q31 89 111 111t103 93q22 48 109 88"/>
+                <text class="map-label area" x="125" y="106">KOMODA</text>
+                <text class="map-label area" x="414" y="98">KASHINE</text>
+                <text class="map-label area" x="143" y="248">KOMATSU</text>
+                <text class="map-label area" x="420" y="232">ARIAKE</text>
+                <text class="map-label area" x="140" y="384">TSUTSU</text>
+                <text class="map-label area" x="442" y="375">AZAMO</text>
+                <text class="map-label minor" x="286" y="173">Hiyoshi Springs</text>
+                <text class="map-label minor" x="289" y="317">Komatsu Forge</text>
+                <text class="map-label minor" x="531" y="283">Azamo Bay</text>
+                <text class="map-label minor" x="239" y="432">Kuta Grasslands</text>
+              </g>
+              <g id="phase-land-toyotama" style="display:none">
+                <path class="map-land" filter="url(#land-shadow)" d="M94 61 167 34 237 55 297 38 361 53 416 35 493 53 558 41 615 88 600 145 629 204 597 256 621 317 582 364 595 425 523 462 448 444 392 474 330 443 264 465 213 430 153 446 108 400 121 341 82 291 102 235 74 177Z"/>
+                <path class="map-contour" d="M129 109q61-55 114-4t99 1q72-37 132 4t51 78q-54 27-36 81t-61 54q-66-14-96 35t-83 11q-34-45-83-19t-62-49q-10-63 39-91t-14-101zM167 144q45-34 82 1t85 2q54-24 94 8t26 57q-39 23-25 63t-52 39q-47-10-69 27t-62 8q-28-33-61-11t-38-38q-8-46 30-65t-10-91z"/>
+                <path class="map-river" d="M150 40q38 64 6 108t31 84q29 40-14 77t16 109M438 54q-31 53 9 94t-23 93q-44 44 14 92t-3 116"/>
+                <path class="map-road" d="M99 315q84-55 154-17t129-21q81-44 223-9M158 76q53 67 124 77t95 76q32 54 96 87"/>
+                <text class="map-label area" x="169" y="122">AKASHIMA</text>
+                <text class="map-label area" x="423" y="105">KUSHI</text>
+                <text class="map-label area" x="257" y="226">YARIKAWA</text>
+                <text class="map-label area" x="447" y="270">OTSUNA</text>
+                <text class="map-label area" x="128" y="377">UMUGI</text>
+                <text class="map-label area" x="433" y="399">KUBARA</text>
+                <text class="map-label minor" x="311" y="145">Old Toyotama Hills</text>
+                <text class="map-label minor" x="330" y="339">Kushi Grasslands</text>
+                <text class="map-label minor" x="223" y="422">Umugi Cove</text>
+              </g>
+              <g id="phase-land-kamiagata" style="display:none">
+                <path class="map-land" filter="url(#land-shadow)" d="M111 64 194 37 258 55 319 34 375 57 437 31 505 58 572 44 614 97 600 155 628 210 594 263 618 319 580 372 594 428 532 459 473 443 414 472 352 448 289 466 232 433 174 454 123 413 136 355 91 302 111 247 83 192Z"/>
+                <path class="map-contour" d="M136 108q55-52 111-6t107-2q74-39 123 9t44 74q-39 34-28 76t-64 71q-61 4-88 53t-76 9q-43-42-81-13t-61-44q-16-56 24-89t-11-98zM183 137q43-35 77-1t83 3q56-30 93 9t19 55q-32 26-21 62t-50 50q-45-3-66 31t-63 8q-28-28-57-7t-38-34q-10-42 23-63t-9-74z"/>
+                <path class="map-river" d="M138 72q31 51 9 91t35 66q39 32 6 79t29 104M482 56q-30 61 14 100t-9 85q-38 42 21 86t-1 116"/>
+                <path class="map-road" d="M98 332q83-54 151-17t130-22q73-42 219-4M175 69q44 83 117 94t88 74q30 55 101 92"/>
+                <text class="map-label area" x="191" y="113">JOGAKU</text>
+                <text class="map-label area" x="425" y="223">KIN</text>
+                <text class="map-label area" x="202" y="377">SAGO</text>
+                <text class="map-label minor" x="327" y="152">Mount Jogaku</text>
+                <text class="map-label minor" x="388" y="308">Kin Falls</text>
+                <text class="map-label minor" x="186" y="418">Sago Forest</text>
+                <path d="M160 180q28-31 55 0t-26 38q-30 0-29-38zm293 93q24-34 50-2t-22 40q-27 0-28-38z" fill="#dbe6db" opacity=".17"/>
+              </g>
+              <g id="phase-pins"></g>
+              <g transform="translate(658 26)" fill="none" stroke="#f0dfb8" opacity=".85">
+                <path d="M0 24 10 0l20 24-10-6z" fill="#e8d5a5"/><path d="M10 19v28M2 47h16" stroke-width="1.5"/>
+                <text x="10" y="61" fill="#f0dfb8" stroke="none" text-anchor="middle" font-size="10" font-family="Tahoma,sans-serif">N</text>
+              </g>
+              <text x="23" y="478" class="map-label minor">TSUSHIMA FIELD ATLAS · ORIGINAL GUIDE MAP</text>
+            </svg>
+          </div>
+          <div class="phase-legend" aria-label="สัญลักษณ์แผนที่">
+            <span><i></i> บ่อน้ำพุร้อน</span><span><i class="fox-key"></i> ถ้ำจิ้งจอก</span><span><i class="bamboo-key"></i> แท่นฝึกตัดไผ่</span>
+          </div>
+          <figcaption class="map-caption">แผนที่ภูมิประเทศวาดใหม่ ไม่ใช่ภาพแผนที่จากเกม ตำแหน่งหมุดเป็นภาพประกอบเพื่อเชื่อมกับเช็กลิสต์ ไม่ใช่ตำแหน่งจริงหรือพิกัด GPS; แตะหมุดเพื่อทำเครื่องหมาย</figcaption>
+        </figure>
+        <div class="map-notes">
+          <div class="phase-heading">
+            <div><h3>ชั้นข้อมูลจุดเก็บ</h3><p>แตะหมุดเพื่ออัปเดตเช็กลิสต์</p></div>
+          </div>
+          <p>เลือกแสดงหมุดแต่ละชนิด ความคืบหน้าจะบันทึกในเบราว์เซอร์นี้</p>
+          <div class="map-layers">
+            <label class="map-layer"><input type="checkbox" data-layer-toggle="hot-springs" checked><span class="layer-dot"></span><span>บ่อน้ำพุร้อน · 18 จุด</span></label>
+            <label class="map-layer"><input type="checkbox" data-layer-toggle="fox-dens" checked><span class="layer-dot fox"></span><span>ถ้ำจิ้งจอก · 49 จุด</span></label>
+            <label class="map-layer"><input type="checkbox" data-layer-toggle="bamboo-strikes" checked><span class="layer-dot bamboo"></span><span>แท่นฝึกตัดไผ่ · 16 จุด</span></label>
+          </div>
+          <p class="map-instructions">รายชื่อและคำอธิบายสถานที่อยู่ในรายการแยกตามภูมิภาคด้านล่าง</p>
+          <p class="map-caption">สามเฟสเรียงจาก Izuhara → Toyotama → Kamiagata ตามการเปิดพื้นที่ในเนื้อเรื่อง</p>
+        </div>
+      </div>
+      <div class="map-card legacy-map">
         <figure class="map-art" style="margin:0">
           <svg viewBox="0 0 680 440" role="img" aria-labelledby="map-title map-desc">
             <title id="map-title">แผนภาพต้นฉบับสรุปภูมิภาคและจำนวนของสะสม</title>
@@ -641,6 +793,101 @@
 
     renderCollections();
     const locationBoxes = [...document.querySelectorAll('.location-input')];
+    const phaseIds = ['izuhara', 'toyotama', 'kamiagata'];
+    const phaseNames = ['Izuhara · อิซึฮาระ', 'Toyotama · โทโยทามะ', 'Kamiagata · คามิอางาตะ'];
+    const phaseDescriptions = ['ชายฝั่งตอนล่าง · Act I', 'ที่ราบและชายฝั่งตอนกลาง · Act II', 'ภูเขาหิมะทางตอนเหนือ · Act III'];
+    const phasePins = document.querySelector('#phase-pins');
+    const phaseTitle = document.querySelector('#phase-title');
+    const phaseDescription = document.querySelector('#phase-description');
+    const phaseCount = document.querySelector('#phase-count');
+    const phasePanel = document.querySelector('#phase-panel');
+    const phaseLandLayers = phaseIds.map(id => document.querySelector(`#phase-land-${id}`));
+    let activePhase = 0;
+
+    locationBoxes.forEach((box, index) => {
+      const regionIndex = Number(box.dataset.region.split('-').at(-1));
+      box.dataset.phase = phaseIds[regionIndex];
+      const phaseItems = locationBoxes.filter(item => item.dataset.phase === box.dataset.phase);
+      const itemIndex = phaseItems.indexOf(box);
+      const angle = itemIndex * 2.399963;
+      const radius = 50 + Math.sqrt(itemIndex + 1) * 23;
+      const kindOffset = { 'hot-springs': 0, 'fox-dens': 2.1, 'bamboo-strikes': 4.2 }[box.dataset.category];
+      const x = Math.max(130, Math.min(590, 360 + Math.cos(angle + kindOffset) * radius));
+      const y = Math.max(74, Math.min(424, 250 + Math.sin(angle + kindOffset) * radius * .78));
+      const pin = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      pin.classList.add('map-pin');
+      pin.dataset.kind = box.dataset.category;
+      pin.dataset.locationId = box.dataset.locationId;
+      pin.dataset.phase = box.dataset.phase;
+      pin.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+      pin.setAttribute('role', 'button');
+      pin.setAttribute('tabindex', '0');
+      const label = box.labels[0].querySelector('span').childNodes[0].textContent.trim();
+      const locationDetail = box.labels[0].querySelector('small').textContent;
+      const accessibleLabel = `${label} · ${locationDetail} · ${phaseNames[regionIndex]}`;
+      pin.setAttribute('aria-label', `${accessibleLabel}; แตะเพื่อทำเครื่องหมาย`);
+      const tooltip = document.createElementNS('http://www.w3.org/2000/svg', 'title');
+      tooltip.textContent = accessibleLabel;
+      const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      circle.setAttribute('r', '8');
+      const number = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      number.textContent = String(index + 1);
+      pin.append(tooltip, circle, number);
+      phasePins.append(pin);
+    });
+
+    function updateMapPins() {
+      phasePins.querySelectorAll('.map-pin').forEach(pin => {
+        const checkbox = document.getElementById(pin.dataset.locationId);
+        pin.dataset.done = String(checkbox.checked);
+        pin.setAttribute('aria-pressed', String(checkbox.checked));
+        pin.classList.toggle('hidden', pin.dataset.phase !== phaseIds[activePhase] ||
+          !document.querySelector(`[data-layer-toggle="${pin.dataset.kind}"]`).checked);
+      });
+      const phaseBoxes = locationBoxes.filter(box => box.dataset.phase === phaseIds[activePhase]);
+      phaseCount.textContent = `${phaseBoxes.filter(box => box.checked).length} / ${phaseBoxes.length} จุด`;
+    }
+
+    function selectPhase(index) {
+      activePhase = index;
+      document.querySelectorAll('.phase-tab').forEach((tab, tabIndex) => {
+        tab.setAttribute('aria-selected', String(tabIndex === index));
+      });
+      phaseLandLayers.forEach((layer, layerIndex) => {
+        layer.style.display = layerIndex === index ? '' : 'none';
+      });
+      phaseTitle.textContent = phaseNames[index];
+      phaseDescription.textContent = phaseDescriptions[index];
+      phasePanel.setAttribute('aria-labelledby', `phase-tab-${phaseIds[index]}`);
+      document.querySelector('#phase-map-title').textContent = `แผนที่สำรวจ ${phaseNames[index]} เฟส ${index + 1}`;
+      updateMapPins();
+    }
+
+    document.querySelectorAll('.phase-tab').forEach((tab, index) => {
+      tab.addEventListener('click', () => selectPhase(index));
+      tab.addEventListener('keydown', event => {
+        if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+          event.preventDefault();
+          const next = (index + (event.key === 'ArrowRight' ? 1 : 2)) % 3;
+          document.querySelectorAll('.phase-tab')[next].focus();
+          selectPhase(next);
+        }
+      });
+    });
+
+    phasePins.addEventListener('click', event => {
+      const pin = event.target.closest('.map-pin');
+      if (!pin) return;
+      const checkbox = document.getElementById(pin.dataset.locationId);
+      checkbox.checked = !checkbox.checked;
+      checkbox.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    phasePins.addEventListener('keydown', event => {
+      if ((event.key === 'Enter' || event.key === ' ') && event.target.matches('.map-pin')) {
+        event.preventDefault();
+        event.target.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      }
+    });
 
     function updateCollectionProgress() {
       const done = locationBoxes.filter(box => box.checked).length;
@@ -678,19 +925,21 @@
       console.warn('ไม่สามารถโหลดความคืบหน้าของจุดสำรวจได้', error);
     }
 
-    locationBoxes.forEach(box => box.addEventListener('change', updateCollectionProgress));
+    locationBoxes.forEach(box => box.addEventListener('change', () => {
+      updateCollectionProgress();
+      updateMapPins();
+    }));
     document.querySelector('#clear-collections').addEventListener('click', () => {
       locationBoxes.forEach(box => { box.checked = false; });
       updateCollectionProgress();
+      updateMapPins();
     });
 
     document.querySelectorAll('[data-layer-toggle]').forEach(toggle => {
-      const layer = document.querySelector(`[data-map-layer="${toggle.dataset.layerToggle}"]`);
-      toggle.addEventListener('change', () => {
-        layer.style.display = toggle.checked ? '' : 'none';
-      });
+      toggle.addEventListener('change', updateMapPins);
     });
     updateCollectionProgress();
+    selectPhase(0);
 
     function updateProgress() {
       const done = boxes.filter(box => box.checked).length;
