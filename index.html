@@ -100,7 +100,52 @@
       display: grid; flex: 0 0 27px; place-items: center; width: 27px; height: 27px;
       border: 1px solid var(--gold); border-radius: 50%; color: var(--gold); font-size: 12px;
     }
+    .map-layers { display: grid; gap: 9px; }
+    .map-layer {
+      display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+      border: 1px solid var(--line); color: #d8d8cf; cursor: pointer; font-size: 14px;
+    }
+    .map-layer:hover { border-color: var(--gold); }
+    .map-layer input, .location-check input { flex: 0 0 auto; width: 17px; height: 17px; accent-color: var(--red); }
+    .layer-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--gold); }
+    .layer-dot.fox { background: var(--green); }
+    .layer-dot.bamboo { background: var(--red); }
+    .map-instructions { margin: 15px 0 0 !important; color: #d2c7af !important; }
     .map-caption { margin: 16px 0 0; color: var(--muted); font-size: 12px; }
+    .collection-progress { margin: 22px 0 14px; }
+    .collection-progress-head, .collection-summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .collection-progress-head { margin-bottom: 8px; font-size: 14px; }
+    .collection-progress-head strong { color: var(--gold); }
+    .collection-list { display: grid; gap: 10px; }
+    .collectible-group { border: 1px solid var(--line); background: rgba(255,255,255,.02); }
+    .collectible-group > summary, .region-group > summary {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 16px; cursor: pointer; list-style: none;
+    }
+    .collectible-group > summary::-webkit-details-marker, .region-group > summary::-webkit-details-marker { display: none; }
+    .collectible-group > summary::after, .region-group > summary::after { content: "+"; color: var(--gold); font-size: 20px; }
+    .collectible-group[open] > summary::after, .region-group[open] > summary::after { content: "−"; }
+    .collection-summary strong { font-size: 16px; }
+    .collection-summary span, .region-count { color: var(--muted); font-size: 13px; white-space: nowrap; }
+    .collection-description { margin: 0 16px 14px; padding: 12px 14px; border-left: 2px solid var(--gold); background: rgba(215,181,109,.06); color: #d2c7af; font-size: 14px; }
+    .collection-description a { color: var(--gold); }
+    .region-group { margin: 0 12px 10px; border-top: 1px solid var(--line); }
+    .region-group > summary { padding: 11px 5px; font-weight: 700; }
+    .location-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; padding: 0 0 12px; }
+    .location-check {
+      display: flex; align-items: flex-start; gap: 9px; min-width: 0; padding: 9px;
+      border: 1px solid transparent; color: #d8d8cf; cursor: pointer; font-size: 13px;
+    }
+    .location-check:hover { border-color: var(--line); background: rgba(255,255,255,.025); }
+    .location-check input { margin: 2px 0 0; }
+    .location-check input:checked + span { color: var(--muted); text-decoration: line-through; }
+    .location-check small { display: block; color: var(--muted); font-size: 11px; text-decoration: none; }
+    .collection-actions { display: flex; justify-content: flex-end; margin-top: 12px; }
+    .collection-actions button {
+      padding: 7px 11px; border: 1px solid var(--line); background: transparent;
+      color: var(--muted); cursor: pointer; font-size: 13px;
+    }
+    .collection-actions button:hover { border-color: var(--red); color: var(--ink); }
     .layout { display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px; align-items: start; }
     .card { padding: 24px; }
     .card h3 { margin: 0 0 5px; font: 500 23px Georgia, "Noto Serif Thai", serif; }
@@ -155,6 +200,7 @@
       .map-card { grid-template-columns: 1fr; }
       .map-art { padding: 12px; }
       .map-notes { padding: 20px; }
+      .location-list { grid-template-columns: 1fr; }
       .layout { grid-template-columns: 1fr; }
       .tip-grid { grid-template-columns: 1fr; }
       .tip { min-height: 0; }
@@ -177,7 +223,7 @@
       <span>TSUSHIMA FIELD GUIDE</span>
     </a>
     <nav aria-label="เมนูหลัก">
-      <a href="#map">แผนที่</a>
+      <a href="#map">แผนที่/รายการ</a>
       <a href="#route">เส้นทาง</a>
       <a href="#checklist">เช็กลิสต์</a>
       <a href="#tips">เคล็ดลับ</a>
@@ -252,15 +298,18 @@
             <g fill="none" stroke="#d7b56d" stroke-width="1.5" opacity=".8">
               <path d="M359 87h20"/><path d="M356 199h23"/><path d="M344 310h35"/>
             </g>
-            <g>
-              <circle cx="323" cy="82" r="8" fill="#c64b3d" stroke="#f2d5a2" stroke-width="2"/>
-              <circle cx="295" cy="125" r="6" fill="#d7b56d" stroke="#1b2522" stroke-width="2"/>
-              <circle cx="348" cy="166" r="6" fill="#94a991" stroke="#1b2522" stroke-width="2"/>
-              <circle cx="276" cy="211" r="8" fill="#c64b3d" stroke="#f2d5a2" stroke-width="2"/>
-              <circle cx="329" cy="238" r="6" fill="#d7b56d" stroke="#1b2522" stroke-width="2"/>
-              <circle cx="294" cy="278" r="6" fill="#94a991" stroke="#1b2522" stroke-width="2"/>
-              <circle cx="329" cy="319" r="8" fill="#c64b3d" stroke="#f2d5a2" stroke-width="2"/>
-              <circle cx="310" cy="358" r="6" fill="#d7b56d" stroke="#1b2522" stroke-width="2"/>
+            <g data-map-layer="hot-springs" fill="#d7b56d" stroke="#1b2522" stroke-width="2">
+              <circle cx="323" cy="82" r="6"/><circle cx="295" cy="125" r="6"/><circle cx="348" cy="166" r="6"/>
+              <circle cx="276" cy="211" r="6"/><circle cx="329" cy="238" r="6"/><circle cx="294" cy="278" r="6"/>
+              <circle cx="329" cy="319" r="6"/><circle cx="310" cy="358" r="6"/>
+            </g>
+            <g data-map-layer="fox-dens" fill="#94a991" stroke="#1b2522" stroke-width="2">
+              <path d="M337 91l7 7-7 7-7-7z"/><path d="M286 160l7 7-7 7-7-7z"/><path d="M319 188l7 7-7 7-7-7z"/>
+              <path d="M283 226l7 7-7 7-7-7z"/><path d="M345 258l7 7-7 7-7-7z"/><path d="M306 296l7 7-7 7-7-7z"/>
+              <path d="M338 339l7 7-7 7-7-7z"/><path d="M300 372l7 7-7 7-7-7z"/>
+            </g>
+            <g data-map-layer="bamboo-strikes" fill="#c64b3d" stroke="#f2d5a2" stroke-width="1.5">
+              <path d="M356 122l7 13h-14z"/><path d="M310 217l7 13h-14z"/><path d="M336 288l7 13h-14z"/>
             </g>
             <g transform="translate(568 38)" fill="none" stroke="#d7b56d">
               <path d="M0 25L10 0l10 25-10-6z" fill="#d7b56d"/>
@@ -272,18 +321,25 @@
           <figcaption class="map-caption">แผนภาพวาดขึ้นใหม่เพื่อประกอบไกด์ ไม่ใช่แผนที่ทางการและไม่แสดงพิกัดจริงในเกม</figcaption>
         </figure>
         <div class="map-notes">
-          <h3>เก็บอะไรระหว่างทาง?</h3>
-          <p>เดินทางจากใต้ขึ้นเหนือเมื่อเรื่องราวเปิดพื้นที่ใหม่ แล้วเก็บกิจกรรมประเภทเดียวกันในบริเวณใกล้เคียง</p>
-          <ul class="map-legend">
-            <li><span class="legend-mark">♨</span><span>บ่อน้ำพุร้อน — เพิ่มพลังชีวิตสูงสุด</span></li>
-            <li><span class="legend-mark">狐</span><span>ถ้ำจิ้งจอกและศาลอินาริ</span></li>
-            <li><span class="legend-mark">鳥</span><span>ศาลเจ้าไต่เขาและจุดชมวิว</span></li>
-            <li><span class="legend-mark">竹</span><span>แท่นฝึกตัดไผ่</span></li>
-            <li><span class="legend-mark">卍</span><span>ค่ายและพื้นที่ยึดครอง</span></li>
-          </ul>
-          <p class="map-caption">จุดสีบนภาพเป็นเพียงสัญลักษณ์จัดกลุ่ม ไม่ใช่ตำแหน่งสะสมจริง ใช้ลมชี้นำในเกมเพื่อหาแต่ละจุด</p>
+          <h3>เลือกชั้นข้อมูล</h3>
+          <p>ติ๊กเพื่อแสดงหรือซ่อนสัญลักษณ์ของแต่ละกิจกรรมบนแผนภาพ</p>
+          <div class="map-layers">
+            <label class="map-layer"><input type="checkbox" data-layer-toggle="hot-springs" checked><span class="layer-dot"></span><span>บ่อน้ำพุร้อน · 18 จุด</span></label>
+            <label class="map-layer"><input type="checkbox" data-layer-toggle="fox-dens" checked><span class="layer-dot fox"></span><span>ถ้ำจิ้งจอก · 49 จุด</span></label>
+            <label class="map-layer"><input type="checkbox" data-layer-toggle="bamboo-strikes" checked><span class="layer-dot bamboo"></span><span>แท่นฝึกตัดไผ่ · 16 จุด</span></label>
+          </div>
+          <p class="map-instructions">รายการด้านล่างเปิดดูรายชื่อแยกตามภูมิภาคได้ ติ๊กแต่ละแห่งเพื่อบันทึกว่าเก็บแล้ว</p>
+          <p class="map-caption">เครื่องหมายบนภาพเป็นเพียงสัญลักษณ์แยกภูมิภาค ไม่ใช่ตำแหน่งจริง เปิด Guiding Wind ในเกมเพื่อหาพิกัด</p>
         </div>
       </div>
+      <div class="collection-progress">
+        <div class="collection-progress-head"><span>ความคืบหน้ารวมของจุดสำรวจ</span><strong id="collection-total">0 / 83</strong></div>
+        <div class="progress-track" role="progressbar" aria-label="ความคืบหน้าจุดสำรวจ" aria-valuemin="0" aria-valuemax="83" aria-valuenow="0" data-collection-progress><div class="progress-fill"></div></div>
+      </div>
+      <div class="collection-list" id="collectible-lists"></div>
+      <div class="collection-actions"><button type="button" id="clear-collections">ล้างรายการที่ติ๊กทั้งหมด</button></div>
+      <p class="map-caption">ความคืบหน้าบันทึกไว้ในเบราว์เซอร์/อุปกรณ์นี้เท่านั้น ไม่ซิงก์อัตโนมัติระหว่าง iPhone กับอุปกรณ์อื่น</p>
+      <p class="map-caption">เช็กลิสต์นี้ครอบคลุม 3 ประเภท รวม 83 จุดเท่านั้น ถ้วย Body, Mind, and Spirit ยังต้องเก็บ Haiku ให้ครบอีก 19 จุดด้วย</p>
     </section>
 
     <section class="wrap" id="route">
@@ -348,9 +404,179 @@
   <script>
     const boxes = [...document.querySelectorAll('.checklist input')];
     const storageKey = 'tsushima-trophy-checklist-v1';
+    const collectionStorageKey = 'tsushima-collectibles-v1';
     const progressCopy = document.querySelector('#progress-copy');
     const track = document.querySelector('.progress-track');
     const fill = document.querySelector('.progress-fill');
+    const collectionRoot = document.querySelector('#collectible-lists');
+    const collectionTotal = document.querySelector('#collection-total');
+    const collectionTrack = document.querySelector('[data-collection-progress]');
+    const collectionFill = collectionTrack.querySelector('.progress-fill');
+    const collectibleData = [
+      {
+        id: 'hot-springs',
+        title: 'บ่อน้ำพุร้อน',
+        total: 18,
+        description: 'แช่น้ำพุร้อนเพื่อเพิ่มพลังชีวิตสูงสุด จุดส่วนใหญ่จะปรากฏเป็นเครื่องหมายคำถามเมื่อปลดปล่อยพื้นที่แล้ว จุด Hiyoshi Springs (#7) ไม่ขึ้นบนแผนที่: คุยกับหญิงชราที่หมู่บ้านและตามเธอไปยังบ่อน้ำ',
+        source: 'https://www.powerpyx.com/ghost-of-tsushima-all-hot-springs-locations/',
+        regions: [
+          { name: 'Izuhara · อิซึฮาระ', places: 'Seaside Hot Spring|Quiet Basin Hot Spring|Rising Trees Hot Spring|Mountain View Hot Spring|Golden Leaf Hot Spring|Carved Mountain Hot Spring|Hiyoshi Springs Hot Spring|Castle Lookout Hot Spring|Firefly Hill Hot Spring' },
+          { name: 'Toyotama · โทโยทามะ', places: 'Marsh Tide Hot Spring|Mossy Rest Hot Spring|Yoshinaka Hot Spring|Morning Glory Hot Spring|Bamboo Forest Hot Spring|Maple Shade Hot Spring' },
+          { name: 'Kamiagata · คามิอางาตะ', places: 'Jito’s Foothills Hot Spring|White Mist Hot Spring|Morimae Hot Spring' }
+        ]
+      },
+      {
+        id: 'fox-dens',
+        title: 'ถ้ำจิ้งจอก / ศาลอินาริ',
+        total: 49,
+        description: 'ตามสุนัขจิ้งจอกจากถ้ำไปจนถึงศาลอินาริแล้วกดสำรวจ รางวัลช่วยปลดล็อกช่องเครื่องรางและเพิ่มพลังเครื่องราง Inari จุดแรกใน Azamo เข้าถึงได้หลังทำ Tales of Tsushima “Unfinished Business”',
+        source: 'https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/',
+        regions: [
+          { name: 'Izuhara · อิซึฮาระ', places: 'Azamo|Azamo|Azamo|Tsutsu|Tsutsu|Tsutsu|Ariake|Ariake|Ariake|Ariake|Ariake|Komatsu|Komatsu|Komatsu|Kashine|Kashine|Kashine|Komoda|Komoda|Komoda|Hiyoshi|Hiyoshi' },
+          { name: 'Toyotama · โทโยทามะ', places: 'Akashima|Akashima|Akashima|Akashima|Umugi|Umugi|Yarikawa|Yarikawa|Otsuna|Otsuna|Kushi|Kushi|Kushi|Kushi|Kubara|Kubara|Kubara' },
+          { name: 'Kamiagata · คามิอางาตะ', places: 'Kin|Kin|Kin|Kin|Kin|Sago|Sago|Jogaku|Jogaku|Jogaku' }
+        ]
+      },
+      {
+        id: 'bamboo-strikes',
+        title: 'แท่นฝึกตัดไผ่',
+        total: 16,
+        description: 'กดปุ่มตามลำดับที่แสดงให้ทันเพื่อฟันไม้ไผ่ให้ครบ เพิ่ม Resolve สูงสุดซึ่งใช้รักษาตัวและออกท่าพิเศษได้ จุด Azamo (#1) ต้องปลดล็อกผ่านภารกิจ “Unfinished Business”; จุด Hiyoshi (#5) ต้องคุยกับ NPC ที่ Hiyoshi Springs และไม่ขึ้นเป็นเครื่องหมายคำถามบนแผนที่',
+        source: 'https://www.powerpyx.com/ghost-of-tsushima-all-bamboo-strikes-locations/',
+        regions: [
+          { name: 'Izuhara · อิซึฮาระ', places: 'Azamo Bamboo Strike|Tsutsu Bamboo Strike|Komatsu Bamboo Strike|Ariake Bamboo Strike|Hiyoshi Bamboo Strike|Kashine Bamboo Strike|Komoda Bamboo Strike' },
+          { name: 'Toyotama · โทโยทามะ', places: 'Akashima Bamboo Strike|Umugi Bamboo Strike|Yarikawa Bamboo Strike|Kushi Bamboo Strike|Kubara Bamboo Strike|Otsuna Bamboo Strike' },
+          { name: 'Kamiagata · คามิอางาตะ', places: 'Endless Forest Bamboo Strike|Kin Bamboo Strike|Sago Bamboo Strike' }
+        ]
+      }
+    ];
+
+    function renderCollections() {
+      collectibleData.forEach(category => {
+        const group = document.createElement('details');
+        group.className = 'collectible-group';
+        group.dataset.category = category.id;
+
+        const summary = document.createElement('summary');
+        const summaryContent = document.createElement('div');
+        summaryContent.className = 'collection-summary';
+        const title = document.createElement('strong');
+        title.textContent = category.title;
+        const categoryProgress = document.createElement('span');
+        categoryProgress.dataset.categoryProgress = category.id;
+        categoryProgress.textContent = `0 / ${category.total}`;
+        summaryContent.append(title, categoryProgress);
+        summary.append(summaryContent);
+        group.append(summary);
+
+        const description = document.createElement('p');
+        description.className = 'collection-description';
+        description.append(document.createTextNode(`${category.description} `));
+        const source = document.createElement('a');
+        source.href = category.source;
+        source.target = '_blank';
+        source.rel = 'noopener noreferrer';
+        source.textContent = 'แหล่งรายชื่อและคำแนะนำ';
+        description.append(source);
+        group.append(description);
+
+        category.regions.forEach((region, regionIndex) => {
+          const regionGroup = document.createElement('details');
+          regionGroup.className = 'region-group';
+          const regionSummary = document.createElement('summary');
+          const regionTitle = document.createElement('span');
+          regionTitle.textContent = region.name;
+          const regionCount = document.createElement('span');
+          regionCount.className = 'region-count';
+          regionCount.dataset.regionProgress = `${category.id}-${regionIndex}`;
+          regionSummary.append(regionTitle, regionCount);
+          regionGroup.append(regionSummary);
+
+          const list = document.createElement('div');
+          list.className = 'location-list';
+          region.places.split('|').forEach((place, placeIndex) => {
+            const locationNumber = category.regions
+              .slice(0, regionIndex)
+              .reduce((count, item) => count + item.places.split('|').length, 0) + placeIndex + 1;
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.className = 'location-input';
+            checkbox.id = `${category.id}-${locationNumber}`;
+            checkbox.dataset.locationId = checkbox.id;
+            checkbox.dataset.category = category.id;
+            checkbox.dataset.region = `${category.id}-${regionIndex}`;
+
+            const label = document.createElement('label');
+            label.className = 'location-check';
+            label.htmlFor = checkbox.id;
+            const name = document.createElement('span');
+            const placeName = category.id === 'fox-dens' ? `ถ้ำจิ้งจอก #${locationNumber}` : place;
+            name.append(document.createTextNode(placeName));
+            const detail = document.createElement('small');
+            detail.textContent = category.id === 'fox-dens' ? place : `${region.name} · จุดที่ ${locationNumber}`;
+            name.append(detail);
+            label.append(checkbox, name);
+            list.append(label);
+          });
+          regionGroup.append(list);
+          group.append(regionGroup);
+        });
+        collectionRoot.append(group);
+      });
+    }
+
+    renderCollections();
+    const locationBoxes = [...document.querySelectorAll('.location-input')];
+
+    function updateCollectionProgress() {
+      const done = locationBoxes.filter(box => box.checked).length;
+      collectionTotal.textContent = `${done} / ${locationBoxes.length}`;
+      collectionFill.style.width = `${(done / locationBoxes.length) * 100}%`;
+      collectionTrack.setAttribute('aria-valuenow', String(done));
+
+      collectibleData.forEach(category => {
+        const categoryBoxes = locationBoxes.filter(box => box.dataset.category === category.id);
+        const categoryDone = categoryBoxes.filter(box => box.checked).length;
+        document.querySelector(`[data-category-progress="${category.id}"]`).textContent =
+          `${categoryDone} / ${category.total}`;
+      });
+
+      document.querySelectorAll('[data-region-progress]').forEach(counter => {
+        const regionBoxes = locationBoxes.filter(box => box.dataset.region === counter.dataset.regionProgress);
+        counter.textContent = `${regionBoxes.filter(box => box.checked).length} / ${regionBoxes.length}`;
+      });
+
+      try {
+        localStorage.setItem(collectionStorageKey, JSON.stringify(
+          locationBoxes.filter(box => box.checked).map(box => box.dataset.locationId)
+        ));
+      } catch (error) {
+        console.warn('ไม่สามารถบันทึกความคืบหน้าของจุดสำรวจได้', error);
+      }
+    }
+
+    try {
+      const savedCollections = JSON.parse(localStorage.getItem(collectionStorageKey) || '[]');
+      if (Array.isArray(savedCollections)) {
+        locationBoxes.forEach(box => { box.checked = savedCollections.includes(box.dataset.locationId); });
+      }
+    } catch (error) {
+      console.warn('ไม่สามารถโหลดความคืบหน้าของจุดสำรวจได้', error);
+    }
+
+    locationBoxes.forEach(box => box.addEventListener('change', updateCollectionProgress));
+    document.querySelector('#clear-collections').addEventListener('click', () => {
+      locationBoxes.forEach(box => { box.checked = false; });
+      updateCollectionProgress();
+    });
+
+    document.querySelectorAll('[data-layer-toggle]').forEach(toggle => {
+      const layer = document.querySelector(`[data-map-layer="${toggle.dataset.layerToggle}"]`);
+      toggle.addEventListener('change', () => {
+        layer.style.display = toggle.checked ? '' : 'none';
+      });
+    });
+    updateCollectionProgress();
 
     function updateProgress() {
       const done = boxes.filter(box => box.checked).length;
