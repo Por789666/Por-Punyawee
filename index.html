@@ -85,6 +85,22 @@
     .stat-icon { color: var(--gold); font-size: 22px; }
     .stat strong { display: block; font-size: 15px; }
     .stat span:last-child { color: var(--muted); font-size: 13px; }
+    .map-card {
+      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(240px, .85fr);
+      overflow: hidden; border: 1px solid var(--line); background: var(--panel);
+    }
+    .map-art { min-width: 0; padding: 18px; background: #192321; }
+    .map-art svg { display: block; width: 100%; height: auto; }
+    .map-notes { align-self: center; padding: 26px; }
+    .map-notes h3 { margin: 0 0 7px; font: 500 23px Georgia, "Noto Serif Thai", serif; }
+    .map-notes > p { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+    .map-legend { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .map-legend li { display: flex; gap: 10px; align-items: center; color: #d8d8cf; font-size: 14px; }
+    .legend-mark {
+      display: grid; flex: 0 0 27px; place-items: center; width: 27px; height: 27px;
+      border: 1px solid var(--gold); border-radius: 50%; color: var(--gold); font-size: 12px;
+    }
+    .map-caption { margin: 16px 0 0; color: var(--muted); font-size: 12px; }
     .layout { display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px; align-items: start; }
     .card { padding: 24px; }
     .card h3 { margin: 0 0 5px; font: 500 23px Georgia, "Noto Serif Thai", serif; }
@@ -136,6 +152,9 @@
       .section-heading p { margin-top: 10px; }
       .stats { grid-template-columns: 1fr; }
       .stat { padding: 13px 15px; }
+      .map-card { grid-template-columns: 1fr; }
+      .map-art { padding: 12px; }
+      .map-notes { padding: 20px; }
       .layout { grid-template-columns: 1fr; }
       .tip-grid { grid-template-columns: 1fr; }
       .tip { min-height: 0; }
@@ -158,6 +177,7 @@
       <span>TSUSHIMA FIELD GUIDE</span>
     </a>
     <nav aria-label="เมนูหลัก">
+      <a href="#map">แผนที่</a>
       <a href="#route">เส้นทาง</a>
       <a href="#checklist">เช็กลิสต์</a>
       <a href="#tips">เคล็ดลับ</a>
@@ -183,6 +203,88 @@
       <div class="stat"><span class="stat-icon" aria-hidden="true">⚔</span><div><strong>ไม่รวม Iki Island</strong><span>ไม่นับถ้วยส่วนเสริม Director’s Cut</span></div></div>
       <div class="stat"><span class="stat-icon" aria-hidden="true">◎</span><div><strong>ไม่รวม Legends</strong><span>ไม่ต้องเล่นโหมดออนไลน์เพื่อทำตามแผนนี้</span></div></div>
     </div>
+
+    <section class="wrap" id="map">
+      <div class="section-heading">
+        <h2>แผนที่จุดสำรวจ</h2>
+        <p>ภาพประกอบช่วยจัดกลุ่มสิ่งที่ควรเก็บตามภูมิภาค ใช้เป็นแนวทางวางแผนก่อนออกสำรวจ</p>
+      </div>
+      <div class="map-card">
+        <figure class="map-art" style="margin:0">
+          <svg viewBox="0 0 680 440" role="img" aria-labelledby="map-title map-desc" xmlns="http://www.w3.org/2000/svg">
+            <title id="map-title">แผนภาพเกาะสึชิมะแบ่งเป็นสามภูมิภาค</title>
+            <desc id="map-desc">ภาพวาดแผนที่เชิงสัญลักษณ์ แบ่งเกาะจากเหนือจรดใต้เป็น Kamiagata, Toyotama และ Izuhara พร้อมสัญลักษณ์จุดสำรวจและเส้นทางระหว่างภูมิภาค ไม่ใช่พิกัดในเกม</desc>
+            <defs>
+              <pattern id="map-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+                <path d="M32 0H0V32" fill="none" stroke="#d6c69f" stroke-opacity=".055" stroke-width="1"/>
+              </pattern>
+              <linearGradient id="island-fill" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#667363"/>
+                <stop offset=".48" stop-color="#7c8068"/>
+                <stop offset="1" stop-color="#98856a"/>
+              </linearGradient>
+              <filter id="island-shadow" x="-30%" y="-20%" width="160%" height="150%">
+                <feGaussianBlur in="SourceAlpha" stdDeviation="7"/>
+                <feOffset dy="5"/>
+                <feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer>
+                <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <rect width="680" height="440" rx="8" fill="#172221"/>
+            <rect width="680" height="440" rx="8" fill="url(#map-grid)"/>
+            <g fill="#9ba998" fill-opacity=".08" stroke="#9ba998" stroke-opacity=".2">
+              <path d="M33 87l35-22 28 8 18 27-16 13-38-4z"/>
+              <path d="M592 90l26-15 35 13-7 25-43 7z"/>
+              <path d="M48 342l42-14 17 20-23 23-39-8z"/>
+              <path d="M583 337l40-13 25 22-24 19-38-8z"/>
+            </g>
+            <path filter="url(#island-shadow)" d="M342 27c-22 7-34 25-37 47-3 17-17 28-23 44-8 20 1 36-9 53-11 20-26 31-31 54-5 24 6 40-4 60-10 19-6 39 5 56 10 16 24 25 34 43 12 22 32 32 49 25 18-7 18-28 33-40 16-14 33-17 43-34 11-18 6-37 20-55 12-16 27-27 28-48 1-19-13-34-12-52 2-23 20-39 18-60-1-18-15-30-18-48-4-21-19-39-39-45-19-7-37 7-57 0z" fill="url(#island-fill)" stroke="#d7c698" stroke-opacity=".75" stroke-width="2"/>
+            <path d="M315 77c22 8 38 3 57 16m-77 78c24 8 49-2 72 8m-99 81c23-9 48 7 72-1m-47 83c19-11 43-4 60-17" fill="none" stroke="#d9c99e" stroke-opacity=".25" stroke-width="3"/>
+            <path d="M337 48c-15 35 17 44 2 76s-25 46-5 70-18 40-8 62 25 35 4 58 8 48 13 68" fill="none" stroke="#e1cf9d" stroke-opacity=".55" stroke-width="2" stroke-dasharray="5 6"/>
+            <g font-family="Tahoma, sans-serif" fill="#f1ead8">
+              <text x="390" y="95" font-size="12" letter-spacing="2">KAMIAGATA</text>
+              <text x="390" y="111" font-size="11" fill="#d0c8b3">คามิอางาตะ · เหนือ</text>
+              <text x="390" y="207" font-size="12" letter-spacing="2">TOYOTAMA</text>
+              <text x="390" y="223" font-size="11" fill="#d0c8b3">โทโยทามะ · กลาง</text>
+              <text x="390" y="319" font-size="12" letter-spacing="2">IZUHARA</text>
+              <text x="390" y="335" font-size="11" fill="#d0c8b3">อิซึฮาระ · ใต้</text>
+            </g>
+            <g fill="none" stroke="#d7b56d" stroke-width="1.5" opacity=".8">
+              <path d="M359 87h20"/><path d="M356 199h23"/><path d="M344 310h35"/>
+            </g>
+            <g>
+              <circle cx="323" cy="82" r="8" fill="#c64b3d" stroke="#f2d5a2" stroke-width="2"/>
+              <circle cx="295" cy="125" r="6" fill="#d7b56d" stroke="#1b2522" stroke-width="2"/>
+              <circle cx="348" cy="166" r="6" fill="#94a991" stroke="#1b2522" stroke-width="2"/>
+              <circle cx="276" cy="211" r="8" fill="#c64b3d" stroke="#f2d5a2" stroke-width="2"/>
+              <circle cx="329" cy="238" r="6" fill="#d7b56d" stroke="#1b2522" stroke-width="2"/>
+              <circle cx="294" cy="278" r="6" fill="#94a991" stroke="#1b2522" stroke-width="2"/>
+              <circle cx="329" cy="319" r="8" fill="#c64b3d" stroke="#f2d5a2" stroke-width="2"/>
+              <circle cx="310" cy="358" r="6" fill="#d7b56d" stroke="#1b2522" stroke-width="2"/>
+            </g>
+            <g transform="translate(568 38)" fill="none" stroke="#d7b56d">
+              <path d="M0 25L10 0l10 25-10-6z" fill="#d7b56d"/>
+              <path d="M10 19v27M0 46h20" stroke-width="1.5"/>
+              <text x="10" y="59" text-anchor="middle" fill="#d7b56d" stroke="none" font-size="10" font-family="Tahoma, sans-serif">N</text>
+            </g>
+            <text x="28" y="407" fill="#c6c1ae" font-family="Tahoma, sans-serif" font-size="10" letter-spacing="1.5">TSUSHIMA · FIELD SKETCH</text>
+          </svg>
+          <figcaption class="map-caption">แผนภาพวาดขึ้นใหม่เพื่อประกอบไกด์ ไม่ใช่แผนที่ทางการและไม่แสดงพิกัดจริงในเกม</figcaption>
+        </figure>
+        <div class="map-notes">
+          <h3>เก็บอะไรระหว่างทาง?</h3>
+          <p>เดินทางจากใต้ขึ้นเหนือเมื่อเรื่องราวเปิดพื้นที่ใหม่ แล้วเก็บกิจกรรมประเภทเดียวกันในบริเวณใกล้เคียง</p>
+          <ul class="map-legend">
+            <li><span class="legend-mark">♨</span><span>บ่อน้ำพุร้อน — เพิ่มพลังชีวิตสูงสุด</span></li>
+            <li><span class="legend-mark">狐</span><span>ถ้ำจิ้งจอกและศาลอินาริ</span></li>
+            <li><span class="legend-mark">鳥</span><span>ศาลเจ้าไต่เขาและจุดชมวิว</span></li>
+            <li><span class="legend-mark">竹</span><span>แท่นฝึกตัดไผ่</span></li>
+            <li><span class="legend-mark">卍</span><span>ค่ายและพื้นที่ยึดครอง</span></li>
+          </ul>
+          <p class="map-caption">จุดสีบนภาพเป็นเพียงสัญลักษณ์จัดกลุ่ม ไม่ใช่ตำแหน่งสะสมจริง ใช้ลมชี้นำในเกมเพื่อหาแต่ละจุด</p>
+        </div>
+      </div>
+    </section>
 
     <section class="wrap" id="route">
       <div class="section-heading">
